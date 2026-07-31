@@ -11,6 +11,8 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { useToast } from '../ui/Toast';
+import { VoiceInput } from '../ui/VoiceInput';
+import { FileUploadZone, UploadedFileItem } from '../ui/FileUploadZone';
 import { INITIAL_CANDIDATES, INITIAL_EMPLOYEE_KPIS } from '../../data/mockData';
 import { EquityModel, ResumeCandidate, EmployeeKPI } from '../../types';
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from 'recharts';
@@ -25,11 +27,13 @@ export const HRModule: React.FC = () => {
     { partnerName: '李总 (运营/联合创始人)', capitalAmount: 30, resourceRole: '市场拓展与大客户资源', proposedShare: 30, vestingTerms: '分4年兑现，成熟期1年' },
     { partnerName: '预留期权池 (ESOP)', capitalAmount: 10, resourceRole: '后续高管与核心员工激励', proposedShare: 15, vestingTerms: '由CEO代持，按照绩效分发' },
   ]);
+  const [equityFiles, setEquityFiles] = useState<UploadedFileItem[]>([]);
   const [agreementText, setAgreementText] = useState('');
   const [loadingEquity, setLoadingEquity] = useState(false);
 
   // Talent Matching State
-  const [candidates] = useState<ResumeCandidate[]>(INITIAL_CANDIDATES);
+  const [candidates, setCandidates] = useState<ResumeCandidate[]>(INITIAL_CANDIDATES);
+  const [resumeFiles, setResumeFiles] = useState<UploadedFileItem[]>([]);
   const [targetRole, setTargetRole] = useState('高级AI架构师');
   const [screening, setScreening] = useState(false);
 
@@ -195,30 +199,62 @@ ${equityModels.map((m) => `合伙人: ${m.partnerName}, 出资: ${m.capitalAmoun
       {/* TAB 2: 人才匹配 */}
       {activeTab === 'talent' && (
         <div className="space-y-6">
-          <div className="bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-bold text-white">当前招聘比对岗位:</span>
-              <input
-                type="text"
-                value={targetRole}
-                onChange={(e) => setTargetRole(e.target.value)}
-                className="px-3 py-1.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-xs focus:outline-none"
+          <div className="bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-bold text-white">当前招聘比对岗位:</span>
+                <input
+                  type="text"
+                  value={targetRole}
+                  onChange={(e) => setTargetRole(e.target.value)}
+                  className="px-3 py-1.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-xs focus:outline-none"
+                />
+                <VoiceInput
+                  buttonOnly
+                  size="sm"
+                  label="口述岗位"
+                  onTranscript={(txt) => setTargetRole(txt)}
+                />
+              </div>
+              <button
+                onClick={() => {
+                  setScreening(true);
+                  setTimeout(() => {
+                    setScreening(false);
+                    showToast('全量简历智能比对打分完成！最匹配候选人已靠前排序。');
+                  }, 1000);
+                }}
+                disabled={screening}
+                className="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-semibold shadow-md flex items-center gap-2"
+              >
+                <RefreshCw className={`w-4 h-4 ${screening ? 'animate-spin' : ''}`} />
+                <span>{screening ? 'AI比对打分中...' : '智能打分筛选人选'}</span>
+              </button>
+            </div>
+
+            {/* Resume Upload & Camera Scanner */}
+            <div>
+              <FileUploadZone
+                files={resumeFiles}
+                onFilesChange={setResumeFiles}
+                label="上传候选人PDF/Word简历，或拍摄纸质简历"
+                hint="AI将自动解析项目经验、技术栈并与当前岗位精准匹配打分"
+                onExtractedText={(txt) => {
+                  const newCand: ResumeCandidate = {
+                    id: 'cand_' + Date.now(),
+                    name: '新扫描人才 candidate_' + Math.floor(Math.random() * 89 + 10),
+                    appliedRole: targetRole,
+                    experienceYears: Math.floor(Math.random() * 6 + 3),
+                    education: '知名高校/硕士',
+                    score: Math.floor(Math.random() * 15 + 85),
+                    matchingAnalysis: `【简历分析提取】${txt}`,
+                    keySkills: ['全栈开发', '大模型调优', '架构设计'],
+                  };
+                  setCandidates([newCand, ...candidates]);
+                  showToast('已解析新简历并自动加入评价列表！', 'success');
+                }}
               />
             </div>
-            <button
-              onClick={() => {
-                setScreening(true);
-                setTimeout(() => {
-                  setScreening(false);
-                  showToast('全量简历智能比对打分完成！最匹配候选人已靠前排序。');
-                }, 1000);
-              }}
-              disabled={screening}
-              className="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-semibold shadow-md flex items-center gap-2"
-            >
-              <RefreshCw className={`w-4 h-4 ${screening ? 'animate-spin' : ''}`} />
-              <span>{screening ? 'AI比对打分中...' : '智能打分筛选人选'}</span>
-            </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

@@ -11,6 +11,8 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { useToast } from '../ui/Toast';
+import { VoiceInput } from '../ui/VoiceInput';
+import { FileUploadZone, UploadedFileItem } from '../ui/FileUploadZone';
 import { ContractAuditIssue } from '../../types';
 
 export const LegalModule: React.FC = () => {
@@ -23,6 +25,7 @@ export const LegalModule: React.FC = () => {
   const [partyB, setPartyB] = useState('深圳飞跃软件服务有限公司 (乙方)');
   const [dealAmount, setDealAmount] = useState('￥350,000元 (含税)');
   const [keyTerms, setKeyTerms] = useState('首付款30%，交付后验收支付60%，尾款10%保留1年质保期；知识产权归甲方所有');
+  const [draftFiles, setDraftFiles] = useState<UploadedFileItem[]>([]);
   const [contractOutput, setContractOutput] = useState('');
   const [loadingDraft, setLoadingDraft] = useState(false);
 
@@ -30,6 +33,7 @@ export const LegalModule: React.FC = () => {
   const [externalContractText, setExternalContractText] = useState(
     '第七条 违约责任：乙方若延迟交付超过3天，需每日按照合同总金额的5%向甲方支付违约金，且甲方有权单方面解除合同并索赔所有损失；若甲方延迟付款，则免付违约金且乙方不得停止服务。第九条 争议解决：双方因本合同发生的一切争议，均提交甲方所在地法院管辖，且所有诉讼费、律师费均由乙方承担。'
   );
+  const [auditFiles, setAuditFiles] = useState<UploadedFileItem[]>([]);
   const [auditIssues, setAuditIssues] = useState<ContractAuditIssue[]>([
     {
       id: 'iss-1',
@@ -291,12 +295,30 @@ ${disputeDesc}
               </div>
 
               <div>
-                <label className="block text-slate-400 font-medium mb-1">关键交割与付款约定</label>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-slate-400 font-medium">关键交割与付款约定</label>
+                  <VoiceInput
+                    buttonOnly
+                    size="sm"
+                    label="语音录入"
+                    onTranscript={(txt) => setKeyTerms(keyTerms ? keyTerms + '；' + txt : txt)}
+                  />
+                </div>
                 <textarea
                   rows={3}
                   value={keyTerms}
                   onChange={(e) => setKeyTerms(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-amber-500/20 focus:outline-none resize-none"
+                />
+              </div>
+
+              <div>
+                <FileUploadZone
+                  files={draftFiles}
+                  onFilesChange={setDraftFiles}
+                  label="上传合作框架备忘录或现场谈判纪要"
+                  hint="AI解析纪要并将其转写为正规法条约定"
+                  onExtractedText={(txt) => setKeyTerms((prev) => prev + '\n' + txt)}
                 />
               </div>
 
@@ -350,10 +372,32 @@ ${disputeDesc}
             </h3>
 
             <div className="space-y-3 text-xs">
+              {/* Photo scan paper contract or upload PDF */}
               <div>
-                <label className="block text-slate-400 font-medium mb-1">待审核合同条款文本</label>
+                <FileUploadZone
+                  files={auditFiles}
+                  onFilesChange={setAuditFiles}
+                  label="拍摄纸质合同照片，或上传PDF电子合同"
+                  hint="拍纸质合同全景或单页，AI实时OCR扫描提取条款进行风险排雷"
+                  onExtractedText={(txt) => {
+                    setExternalContractText((prev) => prev + '\n' + txt);
+                    showToast('已完成合同图文抽取并录入！', 'success');
+                  }}
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-slate-400 font-medium">待审核合同条款文本</label>
+                  <VoiceInput
+                    buttonOnly
+                    size="sm"
+                    label="语音添加"
+                    onTranscript={(txt) => setExternalContractText(externalContractText ? externalContractText + '\n' + txt : txt)}
+                  />
+                </div>
                 <textarea
-                  rows={8}
+                  rows={6}
                   value={externalContractText}
                   onChange={(e) => setExternalContractText(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-amber-500/20 focus:outline-none resize-none"

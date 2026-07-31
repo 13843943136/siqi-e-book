@@ -1,6 +1,9 @@
 {
   "name": "AI企业管理E本通",
   "description": "一站式企业智能管理平台，涵盖行政办公、企划宣传、营销中心、财务管理、税务管理、人力资源、法务合规、制度建设、风控中心与发展战略10大核心模块。",
-  "requestFramePermissions": [],
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

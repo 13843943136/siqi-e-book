@@ -13,6 +13,8 @@ import {
   Plus,
 } from 'lucide-react';
 import { useToast } from '../ui/Toast';
+import { VoiceInput } from '../ui/VoiceInput';
+import { FileUploadZone, UploadedFileItem } from '../ui/FileUploadZone';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 
 export const AdminModule: React.FC = () => {
@@ -25,6 +27,7 @@ export const AdminModule: React.FC = () => {
   const [dept, setDept] = useState('总经理办公室 / 数字化推进小组');
   const [tone, setTone] = useState<'严谨规范' | '通俗易懂' | '激励动员'>('严谨规范');
   const [keyPoints, setKeyPoints] = useState('1. 8月1日起全员启用AI企业管理E本通\n2. 行政与财务流程审核效率需提升80%\n3. 各部门每周提交AI自动化应用优秀案例');
+  const [docFiles, setDocFiles] = useState<UploadedFileItem[]>([]);
   const [docOutput, setDocOutput] = useState('');
   const [loadingDoc, setLoadingDoc] = useState(false);
 
@@ -33,6 +36,7 @@ export const AdminModule: React.FC = () => {
     '部门, 1月采购额, 2月采购额, 3月采购额\n研发部, 45000, 52000, 48000\n市场部, 82000, 95000, 110000\n行政部, 12000, 15000, 11000\n运维部, 30000, 28000, 32000'
   );
   const [excelReq, setExcelReq] = useState('计算季度总采购额、部门平均支出，按总支出降序排序并清洗掉重复异常项');
+  const [excelFiles, setExcelFiles] = useState<UploadedFileItem[]>([]);
   const [excelData, setExcelData] = useState([
     { 部门: '市场部', '1月': 82000, '2月': 95000, '3月': 110000, 季度总额: 287000 },
     { 部门: '研发部', '1月': 45000, '2月': 52000, '3月': 48000, 季度总额: 145000 },
@@ -46,6 +50,7 @@ export const AdminModule: React.FC = () => {
   const [pptTopic, setPptTopic] = useState('2026年度AI企业管理E本通赋能企业战略升级路演');
   const [pptCount, setPptCount] = useState(6);
   const [pptStyle, setPptStyle] = useState('商务科技');
+  const [pptFiles, setPptFiles] = useState<UploadedFileItem[]>([]);
   const [pptSlides, setPptSlides] = useState([
     { title: '封面：AI企业管理E本通·战略发布', body: '主讲人：企业数字化小组\n演示背景：全场景企业智能决策与自动化引擎落地' },
     { title: '目录：10大核心管理模块概览', body: '1. 行政与企划宣传\n2. 营销线索与高德公海\n3. 财税与风控排雷\n4. HR法务与发展战略' },
@@ -246,7 +251,15 @@ body: 页面核心要点/排版建议
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">公文/报告主题</label>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-slate-300 font-medium">公文/报告主题</label>
+                  <VoiceInput
+                    buttonOnly
+                    size="sm"
+                    label="语音输入"
+                    onTranscript={(txt) => setTopic(topic ? topic + ' ' + txt : txt)}
+                  />
+                </div>
                 <input
                   type="text"
                   value={topic}
@@ -269,12 +282,31 @@ body: 页面核心要点/排版建议
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">核心要点与指示要求</label>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-slate-300 font-medium">核心要点与指示要求</label>
+                  <VoiceInput
+                    buttonOnly
+                    size="sm"
+                    label="语音录入"
+                    onTranscript={(txt) => setKeyPoints(keyPoints ? keyPoints + '\n' + txt : txt)}
+                  />
+                </div>
                 <textarea
                   rows={4}
                   value={keyPoints}
                   onChange={(e) => setKeyPoints(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none resize-none"
+                />
+              </div>
+
+              {/* Upload reference document / camera photo scan */}
+              <div>
+                <FileUploadZone
+                  files={docFiles}
+                  onFilesChange={setDocFiles}
+                  onExtractedText={(txt) => setKeyPoints((prev) => prev + '\n' + txt)}
+                  label="上传背景依据 / 纸质红头批复拍照件"
+                  hint="支持上传或拍摄批复文件，AI将自动提取关键指示"
                 />
               </div>
 
@@ -333,17 +365,37 @@ body: 页面核心要点/排版建议
               <div>
                 <label className="block text-slate-300 font-medium mb-1">原始文本/表格数据 (粘贴或CSV)</label>
                 <textarea
-                  rows={5}
+                  rows={4}
                   value={excelRaw}
                   onChange={(e) => setExcelRaw(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:outline-none font-mono text-[11px]"
                 />
               </div>
 
+              {/* Upload Excel / CSV / Camera Photo */}
               <div>
-                <label className="block text-slate-300 font-medium mb-1">清洗与图表分析指令</label>
+                <FileUploadZone
+                  files={excelFiles}
+                  onFilesChange={setExcelFiles}
+                  accept=".csv,.xls,.xlsx,.png,.jpg"
+                  onExtractedText={(txt) => setExcelRaw((prev) => prev + '\n' + txt)}
+                  label="导入本地Excel表格或拍摄纸质对账单"
+                  hint="自动提取表格数据并一键套用清洗算法"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-slate-300 font-medium">清洗与图表分析指令</label>
+                  <VoiceInput
+                    buttonOnly
+                    size="sm"
+                    label="语音指令"
+                    onTranscript={(txt) => setExcelReq(excelReq ? excelReq + ' ' + txt : txt)}
+                  />
+                </div>
                 <textarea
-                  rows={3}
+                  rows={2}
                   value={excelReq}
                   onChange={(e) => setExcelReq(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:outline-none resize-none"
@@ -427,12 +479,30 @@ body: 页面核心要点/排版建议
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-300 font-medium mb-1">会议/演讲主题</label>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-slate-300 font-medium">会议/演讲主题</label>
+                  <VoiceInput
+                    buttonOnly
+                    size="sm"
+                    label="语音输入"
+                    onTranscript={(txt) => setPptTopic(pptTopic ? pptTopic + ' ' + txt : txt)}
+                  />
+                </div>
                 <input
                   type="text"
                   value={pptTopic}
                   onChange={(e) => setPptTopic(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <FileUploadZone
+                  files={pptFiles}
+                  onFilesChange={setPptFiles}
+                  onExtractedText={(txt) => setPptTopic((prev) => prev + ' ' + txt)}
+                  label="上传演讲大纲或拍摄现场研讨白板"
+                  hint="AI解析白板照片与会议纪要并自动提炼PPT架构"
                 />
               </div>
 

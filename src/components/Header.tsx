@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles, Search, Bell, Bot, Building2, ShieldCheck } from 'lucide-react';
 import { ModuleId } from '../types';
+import { VoiceInput } from './ui/VoiceInput';
 
 interface HeaderProps {
   currentModule: ModuleId;
@@ -42,16 +43,23 @@ export const Header: React.FC<HeaderProps> = ({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="搜索10大模块工具 (公文写作、合同审查、高德线索、发票查验...)"
-          className="w-full pl-9 pr-4 py-1.5 text-xs bg-slate-900 border border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500/50 transition-all text-slate-200 placeholder-slate-500"
+          className="w-full pl-9 pr-24 py-1.5 text-xs bg-slate-900 border border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500/50 transition-all text-slate-200 placeholder-slate-500"
         />
-        {searchQuery && (
-          <button
-            onClick={() => setSearchQuery('')}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-500 hover:text-slate-300"
-          >
-            清除
-          </button>
-        )}
+        <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery('')}
+              className="text-xs text-slate-500 hover:text-slate-300 pr-1"
+            >
+              清除
+            </button>
+          )}
+          <VoiceInput
+            buttonOnly
+            size="sm"
+            onTranscript={(text) => setSearchQuery(searchQuery ? searchQuery + ' ' + text : text)}
+          />
+        </div>
       </div>
 
       {/* Enterprise Status & AI Assistant Pill */}

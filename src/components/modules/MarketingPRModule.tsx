@@ -14,6 +14,8 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useToast } from '../ui/Toast';
+import { VoiceInput } from '../ui/VoiceInput';
+import { FileUploadZone, UploadedFileItem } from '../ui/FileUploadZone';
 
 export const MarketingPRModule: React.FC = () => {
   const { showToast } = useToast();
@@ -24,6 +26,7 @@ export const MarketingPRModule: React.FC = () => {
   const [subtitle, setSubtitle] = useState('免费领10大核心模块全套SOP排雷指南与智能管理系统试用');
   const [posterStyle, setPosterStyle] = useState('商业科技');
   const [aspectRatio, setAspectRatio] = useState<'3:4' | '16:9' | '1:1'>('3:4');
+  const [posterFiles, setPosterFiles] = useState<UploadedFileItem[]>([]);
   const [posterImage, setPosterImage] = useState<string>(
     'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80'
   );
@@ -227,12 +230,30 @@ ${sellingPoints}
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-300 font-medium mb-1">图片/海报主标题</label>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-slate-300 font-medium">图片/海报主标题</label>
+                  <VoiceInput
+                    buttonOnly
+                    size="sm"
+                    label="语音输入"
+                    onTranscript={(txt) => setEventTitle(eventTitle ? eventTitle + ' ' + txt : txt)}
+                  />
+                </div>
                 <input
                   type="text"
                   value={eventTitle}
                   onChange={(e) => setEventTitle(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <FileUploadZone
+                  files={posterFiles}
+                  onFilesChange={setPosterFiles}
+                  label="拍摄参考样张或上传产品实物图"
+                  hint="AI识别照片构图与产品要素，一键融图生成宣传大片"
+                  onExtractedText={(txt) => setSubtitle((prev) => prev + ' ' + txt)}
                 />
               </div>
 
