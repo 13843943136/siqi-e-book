@@ -14,9 +14,11 @@ import { useToast } from '../ui/Toast';
 import { VoiceInput } from '../ui/VoiceInput';
 import { FileUploadZone, UploadedFileItem } from '../ui/FileUploadZone';
 import { ContractAuditIssue } from '../../types';
+import { useTheme } from '../../context/ThemeContext';
 
 export const LegalModule: React.FC = () => {
   const { showToast } = useToast();
+  const { isDark } = useTheme();
   const [activeTab, setActiveTab] = useState<'draft' | 'audit' | 'consult'>('draft');
 
   // Contract Draft State
@@ -194,25 +196,33 @@ ${disputeDesc}
   };
 
   return (
-    <div className="p-6 space-y-6 max-w-6xl mx-auto text-slate-200">
+    <div className={`p-6 space-y-6 max-w-6xl mx-auto transition-colors duration-200 ${
+      isDark ? 'text-slate-200' : 'text-slate-800'
+    }`}>
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+      <div className={`flex items-center justify-between border-b pb-4 ${
+        isDark ? 'border-slate-800' : 'border-slate-200'
+      }`}>
         <div>
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <Scale className="w-6 h-6 text-amber-400" />
+          <h2 className={`text-xl font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <Scale className="w-6 h-6 text-amber-500" />
             7. 法务合规中心
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             商业合同起草编制 · 外部合同霸王条款排雷圈红 · 法律纠纷与律师函代写
           </p>
         </div>
 
         {/* Sub Tabs */}
-        <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <div className={`flex p-1 rounded-xl border ${
+          isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-100 border-slate-200'
+        }`}>
           <button
             onClick={() => setActiveTab('draft')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'draft' ? 'bg-amber-600 text-white shadow-md shadow-amber-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'draft'
+                ? 'bg-amber-600 text-white shadow-md shadow-amber-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <FileCheck className="w-3.5 h-3.5" />
@@ -221,7 +231,9 @@ ${disputeDesc}
           <button
             onClick={() => setActiveTab('audit')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'audit' ? 'bg-amber-600 text-white shadow-md shadow-amber-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'audit'
+                ? 'bg-amber-600 text-white shadow-md shadow-amber-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <ShieldAlert className="w-3.5 h-3.5" />
@@ -230,7 +242,9 @@ ${disputeDesc}
           <button
             onClick={() => setActiveTab('consult')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'consult' ? 'bg-amber-600 text-white shadow-md shadow-amber-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'consult'
+                ? 'bg-amber-600 text-white shadow-md shadow-amber-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <Scale className="w-3.5 h-3.5" />
@@ -242,19 +256,23 @@ ${disputeDesc}
       {/* TAB 1: 合同与文书编制 */}
       {activeTab === 'draft' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <Sparkles className="w-4 h-4 text-amber-500" />
               核心条件与合同类型
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-400 font-medium mb-1">合同类型</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-400' : 'text-slate-700'}`}>合同类型</label>
                 <select
                   value={contractType}
                   onChange={(e: any) => setContractType(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-amber-500/20 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-amber-500/30 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 >
                   <option value="技术开发合同">技术开发合同</option>
                   <option value="采购合同">采购合同</option>
@@ -265,38 +283,44 @@ ${disputeDesc}
               </div>
 
               <div>
-                <label className="block text-slate-400 font-medium mb-1">甲方主体名称</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-400' : 'text-slate-700'}`}>甲方主体名称</label>
                 <input
                   type="text"
                   value={partyA}
                   onChange={(e) => setPartyA(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-amber-500/20 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-amber-500/30 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 font-medium mb-1">乙方主体名称</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-400' : 'text-slate-700'}`}>乙方主体名称</label>
                 <input
                   type="text"
                   value={partyB}
                   onChange={(e) => setPartyB(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-amber-500/20 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-amber-500/30 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 font-medium mb-1">交易标的与金额</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-400' : 'text-slate-700'}`}>交易标的与金额</label>
                 <input
                   type="text"
                   value={dealAmount}
                   onChange={(e) => setDealAmount(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-amber-500/20 focus:outline-none font-mono"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-amber-500/30 focus:outline-none font-mono ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-slate-400 font-medium">关键交割与付款约定</label>
+                  <label className={`font-medium ${isDark ? 'text-slate-400' : 'text-slate-700'}`}>关键交割与付款约定</label>
                   <VoiceInput
                     buttonOnly
                     size="sm"
@@ -308,7 +332,9 @@ ${disputeDesc}
                   rows={3}
                   value={keyTerms}
                   onChange={(e) => setKeyTerms(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-amber-500/20 focus:outline-none resize-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-amber-500/30 focus:outline-none resize-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -333,26 +359,36 @@ ${disputeDesc}
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs flex flex-col justify-between ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
             <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-bold text-white">标准商业合同预览文本</span>
+              <div className={`flex items-center justify-between border-b pb-3 ${
+                isDark ? 'border-slate-800' : 'border-slate-200'
+              }`}>
+                <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>标准商业合同预览文本</span>
                 <button
                   onClick={() => {
                     navigator.clipboard.writeText(contractOutput || '合同文本');
                     showToast('合同草案已复制！');
                   }}
-                  className="p-1.5 text-slate-400 hover:text-amber-400 bg-slate-950 hover:bg-slate-800 rounded-lg text-xs flex items-center gap-1 border border-slate-800"
+                  className={`p-1.5 rounded-lg text-xs flex items-center gap-1 border transition-all ${
+                    isDark
+                      ? 'text-slate-400 hover:text-amber-400 bg-slate-950 hover:bg-slate-800 border-slate-800'
+                      : 'text-slate-600 hover:text-amber-600 bg-slate-100 hover:bg-slate-200 border-slate-200'
+                  }`}
                 >
                   <Copy className="w-3.5 h-3.5" />
                   复制合同
                 </button>
               </div>
 
-              <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 text-slate-200 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap font-serif">
+              <div className={`border rounded-xl p-5 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap font-serif ${
+                isDark ? 'bg-slate-950/80 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-800'
+              }`}>
                 {contractOutput || (
-                  <div className="text-slate-500 text-center py-20 font-sans space-y-2">
-                    <Scale className="w-10 h-10 mx-auto stroke-1 text-slate-600" />
+                  <div className="text-slate-400 text-center py-20 font-sans space-y-2">
+                    <Scale className="w-10 h-10 mx-auto stroke-1 text-slate-400" />
                     <p>勾选交易核心条件，AI将自动起草符合民法典的严密标准合同。</p>
                   </div>
                 )}
@@ -365,14 +401,15 @@ ${disputeDesc}
       {/* TAB 2: 合同审查与排雷 */}
       {activeTab === 'audit' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 text-amber-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <ShieldAlert className="w-4 h-4 text-amber-500" />
               外部合同文本与照片粘贴
             </h3>
 
             <div className="space-y-3 text-xs">
-              {/* Photo scan paper contract or upload PDF */}
               <div>
                 <FileUploadZone
                   files={auditFiles}
@@ -388,7 +425,7 @@ ${disputeDesc}
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-slate-400 font-medium">待审核合同条款文本</label>
+                  <label className={`font-medium ${isDark ? 'text-slate-400' : 'text-slate-700'}`}>待审核合同条款文本</label>
                   <VoiceInput
                     buttonOnly
                     size="sm"
@@ -400,7 +437,9 @@ ${disputeDesc}
                   rows={6}
                   value={externalContractText}
                   onChange={(e) => setExternalContractText(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-amber-500/20 focus:outline-none resize-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-amber-500/30 focus:outline-none resize-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -415,29 +454,41 @@ ${disputeDesc}
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span className="text-xs font-bold text-white">合同风险点圈红与修改建议</span>
-              <span className="text-[11px] text-amber-400 font-bold">排查发现 {auditIssues.length} 处隐患</span>
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs space-y-4 ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <div className={`flex items-center justify-between border-b pb-3 ${
+              isDark ? 'border-slate-800' : 'border-slate-200'
+            }`}>
+              <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>合同风险点圈红与修改建议</span>
+              <span className="text-[11px] text-amber-500 font-bold">排查发现 {auditIssues.length} 处隐患</span>
             </div>
 
-            <div className="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+            <div className="space-y-3 max-h-[380px] overflow-y-auto pr-1 custom-scrollbar">
               {auditIssues.map((iss) => (
-                <div key={iss.id} className="p-4 rounded-xl border border-rose-900/50 bg-rose-950/40 space-y-2 text-xs">
+                <div key={iss.id} className={`p-4 rounded-xl border space-y-2 text-xs ${
+                  isDark
+                    ? 'border-rose-900/50 bg-rose-950/40'
+                    : 'border-rose-200 bg-rose-50/70'
+                }`}>
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-rose-300 flex items-center gap-1">
-                      <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
+                    <span className="font-bold text-rose-600 flex items-center gap-1">
+                      <AlertTriangle className="w-3.5 h-3.5 text-rose-500" />
                       {iss.clauseNo}
                     </span>
-                    <span className="px-2 py-0.5 bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[10px] font-bold rounded">
+                    <span className="px-2 py-0.5 bg-rose-500/20 border border-rose-500/30 text-rose-600 text-[10px] font-bold rounded">
                       {iss.riskType} · {iss.severity}
                     </span>
                   </div>
-                  <p className="text-slate-300 font-mono text-[11px] bg-slate-950 p-2 rounded-lg border border-slate-800">
+                  <p className={`font-mono text-[11px] p-2 rounded-lg border ${
+                    isDark ? 'text-slate-300 bg-slate-950 border-slate-800' : 'text-slate-800 bg-white border-rose-200'
+                  }`}>
                     "{iss.originalText}"
                   </p>
-                  <div className="text-slate-200 bg-rose-950/60 p-2.5 rounded-lg border border-rose-900/60">
-                    <span className="font-bold text-rose-300">修改对策：</span> {iss.recommendation}
+                  <div className={`p-2.5 rounded-lg border ${
+                    isDark ? 'text-slate-200 bg-rose-950/60 border-rose-900/60' : 'text-slate-900 bg-white border-rose-200'
+                  }`}>
+                    <span className="font-bold text-rose-600">修改对策：</span> {iss.recommendation}
                   </div>
                 </div>
               ))}
@@ -449,20 +500,24 @@ ${disputeDesc}
       {/* TAB 3: 法律咨询与纠纷处理 */}
       {activeTab === 'consult' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Scale className="w-4 h-4 text-amber-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <Scale className="w-4 h-4 text-amber-500" />
               商业纠纷与欠款描述
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-400 font-medium mb-1">纠纷事实经过与证据说明</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-400' : 'text-slate-700'}`}>纠纷事实经过与证据说明</label>
                 <textarea
                   rows={6}
                   value={disputeDesc}
                   onChange={(e) => setDisputeDesc(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-amber-500/20 focus:outline-none resize-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-amber-500/30 focus:outline-none resize-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -477,26 +532,36 @@ ${disputeDesc}
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs flex flex-col justify-between ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
             <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-bold text-white">法律维权对策与正式律师函范本</span>
+              <div className={`flex items-center justify-between border-b pb-3 ${
+                isDark ? 'border-slate-800' : 'border-slate-200'
+              }`}>
+                <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>法律维权对策与正式律师函范本</span>
                 <button
                   onClick={() => {
                     navigator.clipboard.writeText(legalAdvice || '律师函文本');
                     showToast('律师函已复制！');
                   }}
-                  className="p-1.5 text-slate-400 hover:text-amber-400 bg-slate-950 hover:bg-slate-800 rounded-lg text-xs flex items-center gap-1 border border-slate-800"
+                  className={`p-1.5 rounded-lg text-xs flex items-center gap-1 border transition-all ${
+                    isDark
+                      ? 'text-slate-400 hover:text-amber-400 bg-slate-950 hover:bg-slate-800 border-slate-800'
+                      : 'text-slate-600 hover:text-amber-600 bg-slate-100 hover:bg-slate-200 border-slate-200'
+                  }`}
                 >
                   <Copy className="w-3.5 h-3.5" />
                   复制律师函
                 </button>
               </div>
 
-              <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 text-slate-200 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap font-serif">
+              <div className={`border rounded-xl p-5 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap font-serif ${
+                isDark ? 'bg-slate-950/80 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-800'
+              }`}>
                 {legalAdvice || (
-                  <div className="text-slate-500 text-center py-20 font-sans space-y-2">
-                    <Scale className="w-10 h-10 mx-auto stroke-1 text-slate-600" />
+                  <div className="text-slate-400 text-center py-20 font-sans space-y-2">
+                    <Scale className="w-10 h-10 mx-auto stroke-1 text-slate-400" />
                     <p>描述商业纠纷经过，AI将提供专业维权建议并代写律师函。</p>
                   </div>
                 )}

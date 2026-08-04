@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Camera, X, RefreshCw, Check, AlertCircle, Image as ImageIcon } from 'lucide-react';
 import { useToast } from './Toast';
+import { useTheme } from '../../context/ThemeContext';
 
 interface CameraModalProps {
   isOpen: boolean;
@@ -16,6 +17,7 @@ export const CameraModal: React.FC<CameraModalProps> = ({
   title = '拍照拍摄与智能识别',
 }) => {
   const { showToast } = useToast();
+  const { isDark } = useTheme();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
@@ -133,22 +135,30 @@ export const CameraModal: React.FC<CameraModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fadeIn">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl flex flex-col">
+    <div className={`fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-md animate-fadeIn ${
+      isDark ? 'bg-slate-950/80' : 'bg-slate-900/40'
+    }`}>
+      <div className={`border rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl flex flex-col ${
+        isDark ? 'bg-slate-900 border-slate-800 text-slate-200' : 'bg-white border-slate-200 text-slate-800'
+      }`}>
         {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+        <div className={`px-5 py-4 border-b flex items-center justify-between ${
+          isDark ? 'border-slate-800 bg-slate-950/60' : 'border-slate-200 bg-slate-50'
+        }`}>
           <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-blue-500/10 text-blue-400 rounded-xl border border-blue-500/20">
+            <div className="p-2 bg-blue-500/10 text-blue-500 rounded-xl border border-blue-500/20">
               <Camera className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-white">{title}</h3>
-              <p className="text-[11px] text-slate-400">实时调用摄像头获取清晰图像凭证与单据</p>
+              <h3 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{title}</h3>
+              <p className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>实时调用摄像头获取清晰图像凭证与单据</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
+            className={`p-1.5 rounded-lg transition-colors ${
+              isDark ? 'text-slate-400 hover:text-white hover:bg-slate-800' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-200'
+            }`}
           >
             <X className="w-5 h-5" />
           </button>

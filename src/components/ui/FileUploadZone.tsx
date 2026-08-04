@@ -15,6 +15,7 @@ import {
 import { CameraModal } from './CameraModal';
 import { VoiceInput } from './VoiceInput';
 import { useToast } from './Toast';
+import { useTheme } from '../../context/ThemeContext';
 
 export interface UploadedFileItem {
   id: string;
@@ -51,6 +52,7 @@ export const FileUploadZone: React.FC<FileUploadZoneProps> = ({
   enableVoice = true,
 }) => {
   const { showToast } = useToast();
+  const { isDark } = useTheme();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -173,10 +175,12 @@ export const FileUploadZone: React.FC<FileUploadZoneProps> = ({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`p-4 rounded-2xl border-2 border-dashed transition-all bg-slate-950/40 relative flex flex-col items-center justify-center text-center ${
+        className={`p-4 rounded-2xl border-2 border-dashed transition-all relative flex flex-col items-center justify-center text-center ${
           isDragging
             ? 'border-blue-500 bg-blue-500/10'
-            : 'border-slate-800 hover:border-slate-700 hover:bg-slate-900/60'
+            : isDark
+            ? 'border-slate-800 hover:border-slate-700 bg-slate-950/40 hover:bg-slate-900/60'
+            : 'border-slate-300 hover:border-blue-400 bg-slate-50 hover:bg-blue-50/50'
         }`}
       >
         <input
@@ -189,14 +193,14 @@ export const FileUploadZone: React.FC<FileUploadZoneProps> = ({
         />
 
         <div className="flex items-center gap-3 mb-2">
-          <div className="p-2.5 bg-blue-500/10 text-blue-400 rounded-xl border border-blue-500/20 shadow-xs">
+          <div className="p-2.5 bg-blue-500/10 text-blue-500 rounded-xl border border-blue-500/20 shadow-xs">
             <Upload className="w-5 h-5" />
           </div>
           {enableCamera && (
             <button
               type="button"
               onClick={() => setIsCameraOpen(true)}
-              className="p-2.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 rounded-xl border border-emerald-500/20 shadow-xs flex items-center gap-1.5 transition-colors text-xs font-semibold"
+              className="p-2.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 rounded-xl border border-emerald-500/20 shadow-xs flex items-center gap-1.5 transition-colors text-xs font-semibold"
             >
               <Camera className="w-4 h-4" />
               <span>拍照上传</span>
@@ -205,23 +209,25 @@ export const FileUploadZone: React.FC<FileUploadZoneProps> = ({
         </div>
 
         <div className="space-y-1">
-          <p className="text-xs font-semibold text-slate-200">
+          <p className={`text-xs font-semibold ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
             {label}{' '}
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="text-blue-400 hover:underline font-bold"
+              className="text-blue-600 hover:underline font-bold"
             >
               点击选择文件
             </button>
           </p>
-          <p className="text-[11px] text-slate-500">{hint}</p>
+          <p className={`text-[11px] ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{hint}</p>
         </div>
 
         {/* Voice Note add-on optional */}
         {enableVoice && (
-          <div className="mt-3 pt-2 border-t border-slate-800/80 w-full flex items-center justify-center gap-2">
-            <span className="text-[10px] text-slate-400">口述备注:</span>
+          <div className={`mt-3 pt-2 border-t w-full flex items-center justify-center gap-2 ${
+            isDark ? 'border-slate-800/80' : 'border-slate-200'
+          }`}>
+            <span className={`text-[10px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>口述备注:</span>
             <VoiceInput
               onTranscript={(txt) => {
                 const noteItem: UploadedFileItem = {
@@ -243,27 +249,35 @@ export const FileUploadZone: React.FC<FileUploadZoneProps> = ({
       {/* File List */}
       {files.length > 0 && (
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-slate-400 font-medium px-1">
+          <div className={`flex items-center justify-between text-xs font-medium px-1 ${
+            isDark ? 'text-slate-400' : 'text-slate-600'
+          }`}>
             <span>已选择附件 ({files.length})</span>
-            <span className="text-[10px] text-blue-400">支持AI自动抽取文中信息</span>
+            <span className="text-[10px] text-blue-600 font-semibold">支持AI自动抽取文中信息</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {files.map((file) => (
               <div
                 key={file.id}
-                className="p-2.5 bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl flex items-center justify-between gap-2 text-xs transition-all"
+                className={`p-2.5 border rounded-xl flex items-center justify-between gap-2 text-xs transition-all ${
+                  isDark
+                    ? 'bg-slate-900 border-slate-800 hover:border-slate-700'
+                    : 'bg-white border-slate-200 hover:border-slate-300 shadow-2xs'
+                }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                  <div className="p-2 bg-slate-950 rounded-lg shrink-0 border border-slate-800">
+                  <div className={`p-2 rounded-lg shrink-0 border ${
+                    isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'
+                  }`}>
                     {getFileIcon(file.type)}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium text-slate-200 truncate">{file.name}</p>
-                    <p className="text-[10px] text-slate-500 flex items-center gap-2">
+                    <p className={`font-medium truncate ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>{file.name}</p>
+                    <p className={`text-[10px] flex items-center gap-2 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
                       <span>{file.size}</span>
                       {file.extractedText && (
-                        <span className="text-emerald-400/90 font-mono flex items-center gap-0.5">
+                        <span className="text-emerald-600 font-mono flex items-center gap-0.5">
                           <Sparkles className="w-2.5 h-2.5" /> 已智能识别
                         </span>
                       )}
@@ -276,7 +290,9 @@ export const FileUploadZone: React.FC<FileUploadZoneProps> = ({
                     <button
                       type="button"
                       onClick={() => setPreviewModalUrl(file.url || null)}
-                      className="p-1 text-slate-400 hover:text-blue-400 rounded hover:bg-slate-800"
+                      className={`p-1 rounded ${
+                        isDark ? 'text-slate-400 hover:text-blue-400 hover:bg-slate-800' : 'text-slate-500 hover:text-blue-600 hover:bg-slate-100'
+                      }`}
                       title="预览图片"
                     >
                       <Eye className="w-3.5 h-3.5" />
@@ -285,7 +301,9 @@ export const FileUploadZone: React.FC<FileUploadZoneProps> = ({
                   <button
                     type="button"
                     onClick={() => handleRemoveFile(file.id)}
-                    className="p-1 text-slate-500 hover:text-rose-400 rounded hover:bg-slate-800"
+                    className={`p-1 rounded ${
+                      isDark ? 'text-slate-500 hover:text-rose-400 hover:bg-slate-800' : 'text-slate-400 hover:text-rose-600 hover:bg-slate-100'
+                    }`}
                     title="移除文件"
                   >
                     <X className="w-3.5 h-3.5" />

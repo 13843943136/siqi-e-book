@@ -13,9 +13,11 @@ import {
 import { useToast } from '../ui/Toast';
 import { CompanyPolicy } from '../../types';
 import { INITIAL_POLICIES } from '../../data/mockData';
+import { useTheme } from '../../context/ThemeContext';
 
 export const SOPModule: React.FC = () => {
   const { showToast } = useToast();
+  const { isDark } = useTheme();
   const [activeTab, setActiveTab] = useState<'audit' | 'custom' | 'quiz'>('audit');
 
   // Audit Policy State
@@ -154,25 +156,33 @@ ${rawPolicyText}
   };
 
   return (
-    <div className="p-6 space-y-6 max-w-6xl mx-auto text-slate-200">
+    <div className={`p-6 space-y-6 max-w-6xl mx-auto transition-colors duration-200 ${
+      isDark ? 'text-slate-200' : 'text-slate-800'
+    }`}>
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+      <div className={`flex items-center justify-between border-b pb-4 ${
+        isDark ? 'border-slate-800' : 'border-slate-200'
+      }`}>
         <div>
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <FileCode className="w-6 h-6 text-cyan-400" />
+          <h2 className={`text-xl font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <FileCode className="w-6 h-6 text-cyan-500" />
             8. 制度建设 (SOP) 中心
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             旧规章制度诊断升级 · 岗位标准SOP作业手册定制 · 员工培训考核与自动阅卷
           </p>
         </div>
 
         {/* Sub Tabs */}
-        <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <div className={`flex p-1 rounded-xl border ${
+          isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-100 border-slate-200'
+        }`}>
           <button
             onClick={() => setActiveTab('audit')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'audit' ? 'bg-cyan-600 text-white shadow-md shadow-cyan-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'audit'
+                ? 'bg-cyan-600 text-white shadow-md shadow-cyan-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <AlertTriangle className="w-3.5 h-3.5" />
@@ -181,7 +191,9 @@ ${rawPolicyText}
           <button
             onClick={() => setActiveTab('custom')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'custom' ? 'bg-cyan-600 text-white shadow-md shadow-cyan-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'custom'
+                ? 'bg-cyan-600 text-white shadow-md shadow-cyan-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
@@ -190,7 +202,9 @@ ${rawPolicyText}
           <button
             onClick={() => setActiveTab('quiz')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'quiz' ? 'bg-cyan-600 text-white shadow-md shadow-cyan-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'quiz'
+                ? 'bg-cyan-600 text-white shadow-md shadow-cyan-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <Award className="w-3.5 h-3.5" />
@@ -202,20 +216,24 @@ ${rawPolicyText}
       {/* TAB 1: 现有制度诊断与优化 */}
       {activeTab === 'audit' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-cyan-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <Sparkles className="w-4 h-4 text-cyan-500" />
               旧版规章文本粘贴
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-400 font-medium mb-1">旧版规章制度内容</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>旧版规章制度内容</label>
                 <textarea
                   rows={8}
                   value={rawPolicyText}
                   onChange={(e) => setRawPolicyText(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-cyan-500/20 focus:outline-none resize-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-cyan-500/20 focus:outline-none resize-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -230,16 +248,22 @@ ${rawPolicyText}
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs flex flex-col justify-between ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
             <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-bold text-white">制度合规诊断与更新全集</span>
+              <div className={`flex items-center justify-between border-b pb-3 ${
+                isDark ? 'border-slate-800' : 'border-slate-200'
+              }`}>
+                <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>制度合规诊断与更新全集</span>
               </div>
 
-              <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 text-slate-200 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap">
+              <div className={`border rounded-xl p-5 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap ${
+                isDark ? 'bg-slate-950/80 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-800'
+              }`}>
                 {auditResult || (
-                  <div className="text-slate-500 text-center py-20 space-y-2">
-                    <FileCode className="w-10 h-10 mx-auto stroke-1 text-slate-600" />
+                  <div className="text-slate-400 text-center py-20 space-y-2">
+                    <FileCode className="w-10 h-10 mx-auto stroke-1 text-slate-400" />
                     <p>输入旧版规章文本，AI将依据劳动法排查违法条款并输出升级版SOP。</p>
                   </div>
                 )}
@@ -252,30 +276,36 @@ ${rawPolicyText}
       {/* TAB 2: SOP手册定制 */}
       {activeTab === 'custom' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-cyan-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <BookOpen className="w-4 h-4 text-cyan-500" />
               部门与岗位选择
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-400 font-medium mb-1">所属部门</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>所属部门</label>
                 <input
                   type="text"
                   value={department}
                   onChange={(e) => setDepartment(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-cyan-500/20 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-cyan-500/20 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 font-medium mb-1">岗位角色与核心作业事项</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>岗位角色与核心作业事项</label>
                 <input
                   type="text"
                   value={sopRole}
                   onChange={(e) => setSopRole(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-cyan-500/20 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-cyan-500/20 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -290,26 +320,36 @@ ${rawPolicyText}
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs flex flex-col justify-between ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
             <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-bold text-white">标准SOP手册文本</span>
+              <div className={`flex items-center justify-between border-b pb-3 ${
+                isDark ? 'border-slate-800' : 'border-slate-200'
+              }`}>
+                <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>标准SOP手册文本</span>
                 <button
                   onClick={() => {
                     navigator.clipboard.writeText(sopOutput || 'SOP文本');
                     showToast('SOP手册已复制！');
                   }}
-                  className="p-1.5 text-slate-400 hover:text-cyan-400 bg-slate-950 hover:bg-slate-800 rounded-lg text-xs flex items-center gap-1 border border-slate-800"
+                  className={`p-1.5 rounded-lg text-xs flex items-center gap-1 border transition-all ${
+                    isDark
+                      ? 'text-slate-400 hover:text-cyan-400 bg-slate-950 hover:bg-slate-800 border-slate-800'
+                      : 'text-slate-600 hover:text-cyan-600 bg-slate-100 hover:bg-slate-200 border-slate-300'
+                  }`}
                 >
                   <Copy className="w-3.5 h-3.5" />
                   复制SOP
                 </button>
               </div>
 
-              <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 text-slate-200 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap">
+              <div className={`border rounded-xl p-5 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap ${
+                isDark ? 'bg-slate-950/80 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-800'
+              }`}>
                 {sopOutput || (
-                  <div className="text-slate-500 text-center py-20 space-y-2">
-                    <BookOpen className="w-10 h-10 mx-auto stroke-1 text-slate-600" />
+                  <div className="text-slate-400 text-center py-20 space-y-2">
+                    <BookOpen className="w-10 h-10 mx-auto stroke-1 text-slate-400" />
                     <p>选择部门与岗位，AI将自动输出标准化的日常作业Checklist。</p>
                   </div>
                 )}
@@ -322,18 +362,24 @@ ${rawPolicyText}
       {/* TAB 3: 员工培训考试与自动阅卷 */}
       {activeTab === 'quiz' && (
         <div className="space-y-6">
-          <div className="bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs space-y-3">
+          <div className={`p-5 rounded-2xl border shadow-xs space-y-3 ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-white">{quizTopic}</h3>
-              <span className="px-2.5 py-1 bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-bold rounded-lg">
+              <h3 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{quizTopic}</h3>
+              <span className={`px-2.5 py-1 border text-xs font-bold rounded-lg ${
+                isDark ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30' : 'bg-cyan-50 text-cyan-700 border-cyan-200'
+              }`}>
                 满分 100 分 · 共 2 题
               </span>
             </div>
 
             <div className="space-y-4 pt-2">
               {quizQuestions.map((q) => (
-                <div key={q.id} className="p-4 rounded-xl border border-slate-800 bg-slate-950 space-y-3 text-xs">
-                  <div className="font-bold text-white">{q.id}. {q.q}</div>
+                <div key={q.id} className={`p-4 rounded-xl border space-y-3 text-xs ${
+                  isDark ? 'border-slate-800 bg-slate-950' : 'border-slate-200 bg-slate-50'
+                }`}>
+                  <div className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{q.id}. {q.q}</div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                     {q.options.map((opt, i) => (
                       <button
@@ -341,8 +387,12 @@ ${rawPolicyText}
                         onClick={() => handleSelectAnswer(q.id, opt)}
                         className={`p-2.5 rounded-lg border text-left transition-all ${
                           q.userAns === opt.charAt(0)
-                            ? 'bg-cyan-500/20 border-cyan-500/80 font-bold text-cyan-300'
-                            : 'bg-slate-900/60 border-slate-800 hover:border-slate-700 text-slate-300'
+                            ? isDark
+                              ? 'bg-cyan-500/20 border-cyan-500/80 font-bold text-cyan-300'
+                              : 'bg-cyan-100 border-cyan-500 font-bold text-cyan-900'
+                            : isDark
+                              ? 'bg-slate-900/60 border-slate-800 hover:border-slate-700 text-slate-300'
+                              : 'bg-white border-slate-200 hover:border-slate-300 text-slate-700'
                         }`}
                       >
                         {opt}
@@ -354,8 +404,12 @@ ${rawPolicyText}
                     <div
                       className={`p-2.5 rounded-lg text-[11px] font-bold flex items-center gap-1.5 ${
                         q.userAns === q.answer
-                          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                          : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                          ? isDark
+                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                            : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                          : isDark
+                            ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                            : 'bg-rose-50 text-rose-800 border border-rose-200'
                       }`}
                     >
                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />

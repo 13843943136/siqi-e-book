@@ -6,18 +6,31 @@
     height: 6px;
   }
   .custom-scrollbar::-webkit-scrollbar-track {
-    background: #020617;
+    background: transparent;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #1e293b;
+    background: #334155;
     border-radius: 9999px;
   }
+  .light-mode .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+  }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: #475569;
+  }
+  .light-mode .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
   }
 }
 
 body {
   background-color: #020617;
   color: #e2e8f0;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+html.light-mode body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+

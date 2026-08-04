@@ -10,9 +10,11 @@ import {
   Target,
 } from 'lucide-react';
 import { useToast } from '../ui/Toast';
+import { useTheme } from '../../context/ThemeContext';
 
 export const StrategyModule: React.FC = () => {
   const { showToast } = useToast();
+  const { isDark } = useTheme();
   const [activeTab, setActiveTab] = useState<'canvas' | 'swot' | 'okr'>('canvas');
 
   // Business Model Canvas State
@@ -197,25 +199,33 @@ export const StrategyModule: React.FC = () => {
   };
 
   return (
-    <div className="p-6 space-y-6 max-w-6xl mx-auto text-slate-200">
+    <div className={`p-6 space-y-6 max-w-6xl mx-auto transition-colors duration-200 ${
+      isDark ? 'text-slate-200' : 'text-slate-800'
+    }`}>
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+      <div className={`flex items-center justify-between border-b pb-4 ${
+        isDark ? 'border-slate-800' : 'border-slate-200'
+      }`}>
         <div>
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <Compass className="w-6 h-6 text-blue-400" />
+          <h2 className={`text-xl font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <Compass className="w-6 h-6 text-blue-500" />
             10. 发展战略中心
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             商业模式九宫格画布梳理 · 赛道SWOT竞争分析 · 1-3年发展战略与OKR目标拆解
           </p>
         </div>
 
         {/* Sub Tabs */}
-        <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <div className={`flex p-1 rounded-xl border ${
+          isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-100 border-slate-200'
+        }`}>
           <button
             onClick={() => setActiveTab('canvas')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'canvas' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'canvas'
+                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
@@ -224,7 +234,9 @@ export const StrategyModule: React.FC = () => {
           <button
             onClick={() => setActiveTab('swot')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'swot' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'swot'
+                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <TrendingUp className="w-3.5 h-3.5" />
@@ -233,7 +245,9 @@ export const StrategyModule: React.FC = () => {
           <button
             onClick={() => setActiveTab('okr')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'okr' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'okr'
+                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <Target className="w-3.5 h-3.5" />
@@ -245,30 +259,36 @@ export const StrategyModule: React.FC = () => {
       {/* TAB 1: 商业模式画布 */}
       {activeTab === 'canvas' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-blue-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <Sparkles className="w-4 h-4 text-blue-500" />
               核心业务与价值点输入
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-400 font-medium mb-1">商业项目/产品概念</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>商业项目/产品概念</label>
                 <textarea
                   rows={3}
                   value={bizConcept}
                   onChange={(e) => setBizConcept(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:outline-none resize-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:outline-none resize-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 font-medium mb-1">核心目标客户群</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>核心目标客户群</label>
                 <input
                   type="text"
                   value={targetAudience}
                   onChange={(e) => setTargetAudience(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -283,26 +303,36 @@ export const StrategyModule: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs flex flex-col justify-between ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
             <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-bold text-white">商业模式九宫格画布分析表</span>
+              <div className={`flex items-center justify-between border-b pb-3 ${
+                isDark ? 'border-slate-800' : 'border-slate-200'
+              }`}>
+                <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>商业模式九宫格画布分析表</span>
                 <button
                   onClick={() => {
                     navigator.clipboard.writeText(canvasOutput || '商业模式');
                     showToast('商业模式文本已复制！');
                   }}
-                  className="p-1.5 text-slate-400 hover:text-blue-400 bg-slate-950 hover:bg-slate-800 rounded-lg text-xs flex items-center gap-1 border border-slate-800"
+                  className={`p-1.5 rounded-lg text-xs flex items-center gap-1 border transition-all ${
+                    isDark
+                      ? 'text-slate-400 hover:text-blue-400 bg-slate-950 hover:bg-slate-800 border-slate-800'
+                      : 'text-slate-600 hover:text-blue-600 bg-slate-100 hover:bg-slate-200 border-slate-300'
+                  }`}
                 >
                   <Copy className="w-3.5 h-3.5" />
                   复制分析
                 </button>
               </div>
 
-              <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 text-slate-200 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap">
+              <div className={`border rounded-xl p-5 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap ${
+                isDark ? 'bg-slate-950/80 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-800'
+              }`}>
                 {canvasOutput || (
-                  <div className="text-slate-500 text-center py-20 space-y-2">
-                    <LayoutGrid className="w-10 h-10 mx-auto stroke-1 text-slate-600" />
+                  <div className="text-slate-400 text-center py-20 space-y-2">
+                    <LayoutGrid className="w-10 h-10 mx-auto stroke-1 text-slate-400" />
                     <p>输入业务概念，AI将为你输出包含价值主张与收入来源的商业模式画布。</p>
                   </div>
                 )}
@@ -315,20 +345,24 @@ export const StrategyModule: React.FC = () => {
       {/* TAB 2: SWOT分析 */}
       {activeTab === 'swot' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-blue-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <TrendingUp className="w-4 h-4 text-blue-500" />
               行业赛道与竞品定位
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-400 font-medium mb-1">行业赛道与主营业务</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>行业赛道与主营业务</label>
                 <textarea
                   rows={4}
                   value={industry}
                   onChange={(e) => setIndustry(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:outline-none resize-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:outline-none resize-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -343,16 +377,22 @@ export const StrategyModule: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs flex flex-col justify-between ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
             <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-bold text-white">SWOT矩阵与攻守兼备组合对策</span>
+              <div className={`flex items-center justify-between border-b pb-3 ${
+                isDark ? 'border-slate-800' : 'border-slate-200'
+              }`}>
+                <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>SWOT矩阵与攻守兼备组合对策</span>
               </div>
 
-              <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 text-slate-200 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap">
+              <div className={`border rounded-xl p-5 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap ${
+                isDark ? 'bg-slate-950/80 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-800'
+              }`}>
                 {swotOutput || (
-                  <div className="text-slate-500 text-center py-20 space-y-2">
-                    <TrendingUp className="w-10 h-10 mx-auto stroke-1 text-slate-600" />
+                  <div className="text-slate-400 text-center py-20 space-y-2">
+                    <TrendingUp className="w-10 h-10 mx-auto stroke-1 text-slate-400" />
                     <p>点击“生成SWOT竞争分析”，AI将输出包含S、W、O、T维度与攻守组合的报告。</p>
                   </div>
                 )}
@@ -365,30 +405,36 @@ export const StrategyModule: React.FC = () => {
       {/* TAB 3: 发展战略与OKR */}
       {activeTab === 'okr' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Target className="w-4 h-4 text-blue-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <Target className="w-4 h-4 text-blue-500" />
               企业远景与发展阶段
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-400 font-medium mb-1">企业中长期战略愿景</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>企业中长期战略愿景</label>
                 <textarea
                   rows={3}
                   value={vision}
                   onChange={(e) => setVision(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:outline-none resize-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:outline-none resize-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 font-medium mb-1">发展阶段</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>发展阶段</label>
                 <input
                   type="text"
                   value={targetStage}
                   onChange={(e) => setTargetStage(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -403,16 +449,22 @@ export const StrategyModule: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs flex flex-col justify-between ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
             <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-bold text-white">1-3年战略攻坚路线图与OKR指标</span>
+              <div className={`flex items-center justify-between border-b pb-3 ${
+                isDark ? 'border-slate-800' : 'border-slate-200'
+              }`}>
+                <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>1-3年战略攻坚路线图与OKR指标</span>
               </div>
 
-              <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 text-slate-200 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap">
+              <div className={`border rounded-xl p-5 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap ${
+                isDark ? 'bg-slate-950/80 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-800'
+              }`}>
                 {okrOutput || (
-                  <div className="text-slate-500 text-center py-20 space-y-2">
-                    <Target className="w-10 h-10 mx-auto stroke-1 text-slate-600" />
+                  <div className="text-slate-400 text-center py-20 space-y-2">
+                    <Target className="w-10 h-10 mx-auto stroke-1 text-slate-400" />
                     <p>点击“拆解1-3年路线图与OKR”，AI将把企业愿景转化为可调度的具体指标。</p>
                   </div>
                 )}

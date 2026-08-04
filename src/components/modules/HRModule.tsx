@@ -16,9 +16,11 @@ import { FileUploadZone, UploadedFileItem } from '../ui/FileUploadZone';
 import { INITIAL_CANDIDATES, INITIAL_EMPLOYEE_KPIS } from '../../data/mockData';
 import { EquityModel, ResumeCandidate, EmployeeKPI } from '../../types';
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from 'recharts';
+import { useTheme } from '../../context/ThemeContext';
 
 export const HRModule: React.FC = () => {
   const { showToast } = useToast();
+  const { isDark } = useTheme();
   const [activeTab, setActiveTab] = useState<'equity' | 'talent' | 'kpi'>('equity');
 
   // Equity State
@@ -88,25 +90,33 @@ ${equityModels.map((m) => `合伙人: ${m.partnerName}, 出资: ${m.capitalAmoun
   const COLORS = ['#8b5cf6', '#10b981', '#f59e0b'];
 
   return (
-    <div className="p-6 space-y-6 max-w-6xl mx-auto text-slate-200">
+    <div className={`p-6 space-y-6 max-w-6xl mx-auto transition-colors duration-200 ${
+      isDark ? 'text-slate-200' : 'text-slate-800'
+    }`}>
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+      <div className={`flex items-center justify-between border-b pb-4 ${
+        isDark ? 'border-slate-800' : 'border-slate-200'
+      }`}>
         <div>
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <Users className="w-6 h-6 text-purple-400" />
+          <h2 className={`text-xl font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <Users className="w-6 h-6 text-purple-600" />
             6. 人力资源中心
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             合伙人股权架构模型与分红协议 · 简历智能比对与人才打分 · KPI考核评分表
           </p>
         </div>
 
         {/* Sub Tabs */}
-        <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <div className={`flex p-1 rounded-xl border ${
+          isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-100 border-slate-200'
+        }`}>
           <button
             onClick={() => setActiveTab('equity')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'equity' ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'equity'
+                ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <PieIcon className="w-3.5 h-3.5" />
@@ -115,7 +125,9 @@ ${equityModels.map((m) => `合伙人: ${m.partnerName}, 出资: ${m.capitalAmoun
           <button
             onClick={() => setActiveTab('talent')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'talent' ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'talent'
+                ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <UserCheck className="w-3.5 h-3.5" />
@@ -124,7 +136,9 @@ ${equityModels.map((m) => `合伙人: ${m.partnerName}, 出资: ${m.capitalAmoun
           <button
             onClick={() => setActiveTab('kpi')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'kpi' ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'kpi'
+                ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <Award className="w-3.5 h-3.5" />
@@ -136,19 +150,23 @@ ${equityModels.map((m) => `合伙人: ${m.partnerName}, 出资: ${m.capitalAmoun
       {/* TAB 1: 股权架构优化 */}
       {activeTab === 'equity' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-purple-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <Sparkles className="w-4 h-4 text-purple-500" />
               合伙人出资与股权模型配置
             </h3>
 
             <div className="space-y-3 text-xs">
               {equityModels.map((m, i) => (
-                <div key={i} className="p-3 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
-                  <div className="font-bold text-white">{m.partnerName}</div>
-                  <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-400">
-                    <div>出资: <span className="font-mono text-slate-200">{m.capitalAmount}万</span></div>
-                    <div>拟持股: <span className="font-mono font-bold text-purple-400">{m.proposedShare}%</span></div>
+                <div key={i} className={`p-3 rounded-xl border space-y-2 ${
+                  isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'
+                }`}>
+                  <div className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{m.partnerName}</div>
+                  <div className={`grid grid-cols-2 gap-2 text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                    <div>出资: <span className={`font-mono ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>{m.capitalAmount}万</span></div>
+                    <div>拟持股: <span className="font-mono font-bold text-purple-600">{m.proposedShare}%</span></div>
                   </div>
                 </div>
               ))}
@@ -164,9 +182,13 @@ ${equityModels.map((m) => `合伙人: ${m.partnerName}, 出资: ${m.capitalAmoun
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span className="text-xs font-bold text-white">股权结构饼图与协议法务文本</span>
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs space-y-4 ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <div className={`flex items-center justify-between border-b pb-3 ${
+              isDark ? 'border-slate-800' : 'border-slate-200'
+            }`}>
+              <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>股权结构饼图与协议法务文本</span>
             </div>
 
             <div className="h-40 w-full">
@@ -189,7 +211,9 @@ ${equityModels.map((m) => `合伙人: ${m.partnerName}, 出资: ${m.capitalAmoun
               </ResponsiveContainer>
             </div>
 
-            <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-4 text-slate-200 leading-relaxed max-h-[220px] overflow-y-auto text-xs whitespace-pre-wrap">
+            <div className={`border rounded-xl p-4 leading-relaxed max-h-[220px] overflow-y-auto text-xs whitespace-pre-wrap ${
+              isDark ? 'bg-slate-950/80 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-800'
+            }`}>
               {agreementText || '点击左侧“生成股权分配模型与分红协议”，AI将输出带动态成熟期的合伙人法律协议文本。'}
             </div>
           </div>
@@ -199,15 +223,19 @@ ${equityModels.map((m) => `合伙人: ${m.partnerName}, 出资: ${m.capitalAmoun
       {/* TAB 2: 人才匹配 */}
       {activeTab === 'talent' && (
         <div className="space-y-6">
-          <div className="bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs space-y-4">
+          <div className={`p-5 rounded-2xl border shadow-xs space-y-4 ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="text-xs font-bold text-white">当前招聘比对岗位:</span>
+                <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>当前招聘比对岗位:</span>
                 <input
                   type="text"
                   value={targetRole}
                   onChange={(e) => setTargetRole(e.target.value)}
-                  className="px-3 py-1.5 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl text-xs focus:outline-none"
+                  className={`px-3 py-1.5 border rounded-xl text-xs focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
                 <VoiceInput
                   buttonOnly
@@ -261,26 +289,36 @@ ${equityModels.map((m) => `合伙人: ${m.partnerName}, 出资: ${m.capitalAmoun
             {candidates.map((cand) => (
               <div
                 key={cand.id}
-                className="bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs space-y-3 flex flex-col justify-between"
+                className={`p-5 rounded-2xl border shadow-xs space-y-3 flex flex-col justify-between ${
+                  isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+                }`}
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-bold text-white">{cand.name}</h4>
-                    <span className="px-2 py-0.5 bg-purple-500/20 text-purple-300 border border-purple-500/30 font-mono font-bold text-xs rounded-full">
+                    <h4 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{cand.name}</h4>
+                    <span className={`px-2 py-0.5 border font-mono font-bold text-xs rounded-full ${
+                      isDark ? 'bg-purple-500/20 text-purple-300 border-purple-500/30' : 'bg-purple-50 text-purple-700 border-purple-200'
+                    }`}>
                       {cand.score}分
                     </span>
                   </div>
-                  <div className="text-xs text-slate-400 font-medium">
+                  <div className={`text-xs font-medium ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                     {cand.appliedRole} · {cand.experienceYears}年经验 · {cand.education}
                   </div>
-                  <p className="text-xs text-slate-300 leading-relaxed bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+                  <p className={`text-xs leading-relaxed p-2.5 rounded-xl border ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'
+                  }`}>
                     {cand.matchingAnalysis}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800">
+                <div className={`flex flex-wrap gap-1.5 pt-2 border-t ${
+                  isDark ? 'border-slate-800' : 'border-slate-200'
+                }`}>
                   {cand.keySkills.map((sk, i) => (
-                    <span key={i} className="px-2 py-0.5 bg-slate-950 text-slate-400 border border-slate-800 text-[10px] rounded font-mono">
+                    <span key={i} className={`px-2 py-0.5 border text-[10px] rounded font-mono ${
+                      isDark ? 'bg-slate-950 text-slate-400 border-slate-800' : 'bg-slate-100 text-slate-600 border-slate-200'
+                    }`}>
                       {sk}
                     </span>
                   ))}
@@ -294,8 +332,10 @@ ${equityModels.map((m) => `合伙人: ${m.partnerName}, 出资: ${m.capitalAmoun
       {/* TAB 3: 绩效考核评价 */}
       {activeTab === 'kpi' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white">选择员工进行KPI打分评价</h3>
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>选择员工进行KPI打分评价</h3>
 
             <div className="space-y-2">
               {kpis.map((emp) => (
@@ -304,37 +344,51 @@ ${equityModels.map((m) => `合伙人: ${m.partnerName}, 出资: ${m.capitalAmoun
                   onClick={() => setSelectedEmp(emp)}
                   className={`p-3.5 rounded-xl border text-xs cursor-pointer transition-all ${
                     selectedEmp.id === emp.id
-                      ? 'bg-purple-950/40 border-purple-500/80 shadow-xs'
-                      : 'bg-slate-950 border-slate-800 hover:border-slate-700'
+                      ? isDark
+                        ? 'bg-purple-950/40 border-purple-500/80 shadow-xs'
+                        : 'bg-purple-50 border-purple-400 shadow-xs'
+                      : isDark
+                        ? 'bg-slate-950 border-slate-800 hover:border-slate-700'
+                        : 'bg-slate-50 border-slate-200 hover:border-slate-300'
                   }`}
                 >
-                  <div className="flex items-center justify-between font-bold text-white">
+                  <div className={`flex items-center justify-between font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
                     <span>{emp.name} ({emp.role})</span>
-                    <span className="font-mono text-purple-400 font-extrabold">{emp.kpiScore}分 ({emp.workOutputRating}级)</span>
+                    <span className="font-mono text-purple-600 font-extrabold">{emp.kpiScore}分 ({emp.workOutputRating}级)</span>
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-1">{emp.department}</div>
+                  <div className={`text-[11px] mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{emp.department}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h3 className="text-base font-bold text-white">{selectedEmp.name} · 绩效考核评价表</h3>
-              <span className="px-3 py-1 bg-purple-500/20 border border-purple-500/30 text-purple-300 text-xs font-bold rounded-lg">
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs space-y-4 ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <div className={`flex items-center justify-between border-b pb-3 ${
+              isDark ? 'border-slate-800' : 'border-slate-200'
+            }`}>
+              <h3 className={`text-base font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{selectedEmp.name} · 绩效考核评价表</h3>
+              <span className={`px-3 py-1 border text-xs font-bold rounded-lg ${
+                isDark ? 'bg-purple-500/20 border-purple-500/30 text-purple-300' : 'bg-purple-50 border-purple-200 text-purple-700'
+              }`}>
                 综合评分: {selectedEmp.kpiScore}
               </span>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-1">
-                <span className="font-bold text-white block">工作产出与核心优势 (Strengths)</span>
-                <p className="text-slate-300 leading-relaxed">{selectedEmp.strengths}</p>
+              <div className={`p-4 rounded-xl border space-y-1 ${
+                isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'
+              }`}>
+                <span className={`font-bold block ${isDark ? 'text-white' : 'text-slate-900'}`}>工作产出与核心优势 (Strengths)</span>
+                <p className={`leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>{selectedEmp.strengths}</p>
               </div>
 
-              <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-1">
-                <span className="font-bold text-white block">后续提升建议与目标 (Improvements)</span>
-                <p className="text-slate-300 leading-relaxed">{selectedEmp.improvements}</p>
+              <div className={`p-4 rounded-xl border space-y-1 ${
+                isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'
+              }`}>
+                <span className={`font-bold block ${isDark ? 'text-white' : 'text-slate-900'}`}>后续提升建议与目标 (Improvements)</span>
+                <p className={`leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>{selectedEmp.improvements}</p>
               </div>
             </div>
           </div>

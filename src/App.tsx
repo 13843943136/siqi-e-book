@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ModuleId } from './types';
 import { ToastProvider } from './components/ui/Toast';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { Dashboard } from './components/Dashboard';
@@ -16,9 +17,10 @@ import { SOPModule } from './components/modules/SOPModule';
 import { RiskModule } from './components/modules/RiskModule';
 import { StrategyModule } from './components/modules/StrategyModule';
 
-export default function App() {
+function MainLayout() {
   const [currentModule, setCurrentModule] = useState<ModuleId>('overview');
   const [searchQuery, setSearchQuery] = useState('');
+  const { isDark } = useTheme();
 
   const renderModuleContent = () => {
     switch (currentModule) {
@@ -54,26 +56,39 @@ export default function App() {
   };
 
   return (
-    <ToastProvider>
-      <div className="min-h-screen bg-[#020617] flex flex-col font-sans text-slate-200 antialiased selection:bg-blue-600 selection:text-white">
-        <Header
+    <div className={`min-h-screen flex flex-col font-sans transition-colors duration-200 antialiased selection:bg-blue-600 selection:text-white ${
+      isDark ? 'bg-[#020617] text-slate-200' : 'bg-slate-100 text-slate-800'
+    }`}>
+      <Header
+        currentModule={currentModule}
+        onSelectModule={(id) => setCurrentModule(id)}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+      />
+
+      <div className="flex flex-1">
+        <Sidebar
           currentModule={currentModule}
           onSelectModule={(id) => setCurrentModule(id)}
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
         />
 
-        <div className="flex flex-1">
-          <Sidebar
-            currentModule={currentModule}
-            onSelectModule={(id) => setCurrentModule(id)}
-          />
-
-          <main className="flex-1 overflow-y-auto min-w-0 bg-[#020617] custom-scrollbar">
-            {renderModuleContent()}
-          </main>
-        </div>
+        <main className={`flex-1 overflow-y-auto min-w-0 custom-scrollbar transition-colors duration-200 ${
+          isDark ? 'bg-[#020617]' : 'bg-slate-100/80'
+        }`}>
+          {renderModuleContent()}
+        </main>
       </div>
-    </ToastProvider>
+    </div>
   );
 }
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <ToastProvider>
+        <MainLayout />
+      </ToastProvider>
+    </ThemeProvider>
+  );
+}
+

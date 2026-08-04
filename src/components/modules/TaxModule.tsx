@@ -12,9 +12,11 @@ import {
 import { useToast } from '../ui/Toast';
 import { INITIAL_TAX_RISKS } from '../../data/mockData';
 import { TaxRiskAlert } from '../../types';
+import { useTheme } from '../../context/ThemeContext';
 
 export const TaxModule: React.FC = () => {
   const { showToast } = useToast();
+  const { isDark } = useTheme();
   const [activeTab, setActiveTab] = useState<'report' | 'risk' | 'optimize'>('report');
 
   // Tax Report State
@@ -139,25 +141,33 @@ export const TaxModule: React.FC = () => {
   };
 
   return (
-    <div className="p-6 space-y-6 max-w-6xl mx-auto text-slate-200">
+    <div className={`p-6 space-y-6 max-w-6xl mx-auto transition-colors duration-200 ${
+      isDark ? 'text-slate-200' : 'text-slate-800'
+    }`}>
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+      <div className={`flex items-center justify-between border-b pb-4 ${
+        isDark ? 'border-slate-800' : 'border-slate-200'
+      }`}>
         <div>
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <Receipt className="w-6 h-6 text-indigo-400" />
+          <h2 className={`text-xl font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <Receipt className="w-6 h-6 text-indigo-500" />
             5. 税务管理中心
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             税务申报报表核算 · 历史账单漏税预警自查 · 最新减税政策与结构优化筹划
           </p>
         </div>
 
         {/* Sub Tabs */}
-        <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <div className={`flex p-1 rounded-xl border ${
+          isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-100 border-slate-200'
+        }`}>
           <button
             onClick={() => setActiveTab('report')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'report' ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'report'
+                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <FileCheck className="w-3.5 h-3.5" />
@@ -166,7 +176,9 @@ export const TaxModule: React.FC = () => {
           <button
             onClick={() => setActiveTab('risk')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'risk' ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'risk'
+                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <ShieldAlert className="w-3.5 h-3.5" />
@@ -175,7 +187,9 @@ export const TaxModule: React.FC = () => {
           <button
             onClick={() => setActiveTab('optimize')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'optimize' ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'optimize'
+                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -187,30 +201,36 @@ export const TaxModule: React.FC = () => {
       {/* TAB 1: 税务报表制作 */}
       {activeTab === 'report' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-indigo-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <Sparkles className="w-4 h-4 text-indigo-500" />
               基础财务申报数据录入
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-300 font-medium mb-1">当期含税销售收入总额 (元)</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>当期含税销售收入总额 (元)</label>
                 <input
                   type="number"
                   value={taxableRevenue}
                   onChange={(e) => setTaxableRevenue(Number(e.target.value))}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 focus:outline-none font-mono"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 focus:outline-none font-mono ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">准予税前扣除成本费用 (元)</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>准予税前扣除成本费用 (元)</label>
                 <input
                   type="number"
                   value={deductibleExpense}
                   onChange={(e) => setDeductibleExpense(Number(e.target.value))}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 focus:outline-none font-mono"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 focus:outline-none font-mono ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -225,16 +245,22 @@ export const TaxModule: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs flex flex-col justify-between ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
             <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-bold text-white">税务申报合规核算明细</span>
+              <div className={`flex items-center justify-between border-b pb-3 ${
+                isDark ? 'border-slate-800' : 'border-slate-200'
+              }`}>
+                <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>税务申报合规核算明细</span>
               </div>
 
-              <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 text-slate-200 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap">
+              <div className={`border rounded-xl p-5 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap ${
+                isDark ? 'bg-slate-950/80 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-800'
+              }`}>
                 {taxReportOutput || (
-                  <div className="text-slate-500 text-center py-20 space-y-2">
-                    <FileCheck className="w-10 h-10 mx-auto stroke-1 text-slate-600" />
+                  <div className="text-slate-400 text-center py-20 space-y-2">
+                    <FileCheck className="w-10 h-10 mx-auto stroke-1 text-slate-400" />
                     <p>点击“生成税务申报表”，AI将自动核算增值税、附加税与企业所得税预缴额。</p>
                   </div>
                 )}
@@ -247,10 +273,12 @@ export const TaxModule: React.FC = () => {
       {/* TAB 2: 税务风险自查 */}
       {activeTab === 'risk' && (
         <div className="space-y-6">
-          <div className="bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs flex items-center justify-between">
+          <div className={`p-5 rounded-2xl border shadow-xs flex items-center justify-between ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
             <div>
-              <h3 className="text-sm font-bold text-white">历史账单流水全量扫描与税务雷区排查</h3>
-              <p className="text-xs text-slate-400">检测增值税税负率偏离、跨期凭证与漏税预警</p>
+              <h3 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>历史账单流水全量扫描与税务雷区排查</h3>
+              <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>检测增值税税负率偏离、跨期凭证与漏税预警</p>
             </div>
             <button
               onClick={handleScanTaxRisks}
@@ -266,32 +294,36 @@ export const TaxModule: React.FC = () => {
             {taxRisks.map((risk) => (
               <div
                 key={risk.id}
-                className="bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs space-y-3"
+                className={`p-5 rounded-2xl border shadow-xs space-y-3 ${
+                  isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+                }`}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span
                       className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                         risk.level === '高风险'
-                          ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+                          ? 'bg-rose-500/20 text-rose-600 border border-rose-500/30'
                           : risk.level === '中风险'
-                          ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
-                          : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                          ? 'bg-amber-500/20 text-amber-600 border border-amber-500/30'
+                          : 'bg-emerald-500/20 text-emerald-600 border border-emerald-500/30'
                       }`}
                     >
                       {risk.level}
                     </span>
-                    <h4 className="text-xs font-bold text-white">{risk.type}</h4>
+                    <h4 className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{risk.type}</h4>
                   </div>
-                  <span className="text-xs font-mono text-slate-400">状态: {risk.status}</span>
+                  <span className={`text-xs font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>状态: {risk.status}</span>
                 </div>
 
-                <p className="text-xs text-slate-300">{risk.description}</p>
+                <p className={`text-xs ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>{risk.description}</p>
 
-                <div className="p-3 bg-indigo-950/60 rounded-xl border border-indigo-900/50 text-xs text-indigo-200 flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+                <div className={`p-3 rounded-xl border text-xs flex items-start gap-2 ${
+                  isDark ? 'bg-indigo-950/60 border-indigo-900/50 text-indigo-200' : 'bg-indigo-50 border-indigo-200 text-indigo-900'
+                }`}>
+                  <CheckCircle2 className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-bold text-indigo-300">AI整改建议：</span>
+                    <span className={`font-bold ${isDark ? 'text-indigo-300' : 'text-indigo-700'}`}>AI整改建议：</span>
                     <span>{risk.suggestion}</span>
                   </div>
                 </div>
@@ -304,20 +336,24 @@ export const TaxModule: React.FC = () => {
       {/* TAB 3: 税务结构优化 */}
       {activeTab === 'optimize' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-indigo-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <Sparkles className="w-4 h-4 text-indigo-500" />
               企业情况与减税政策匹配
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-300 font-medium mb-1">企业经营基本情况描述</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>企业经营基本情况描述</label>
                 <textarea
                   rows={6}
                   value={enterpriseInfo}
                   onChange={(e) => setEnterpriseInfo(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 focus:outline-none resize-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 focus:outline-none resize-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -332,16 +368,22 @@ export const TaxModule: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs flex flex-col justify-between ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
             <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-bold text-white">减税政策匹配与合法避税筹划蓝图</span>
+              <div className={`flex items-center justify-between border-b pb-3 ${
+                isDark ? 'border-slate-800' : 'border-slate-200'
+              }`}>
+                <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>减税政策匹配与合法避税筹划蓝图</span>
               </div>
 
-              <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 text-slate-200 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap">
+              <div className={`border rounded-xl p-5 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap ${
+                isDark ? 'bg-slate-950/80 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-800'
+              }`}>
                 {optimizePlan || (
-                  <div className="text-slate-500 text-center py-20 space-y-2">
-                    <Receipt className="w-10 h-10 mx-auto stroke-1 text-slate-600" />
+                  <div className="text-slate-400 text-center py-20 space-y-2">
+                    <Receipt className="w-10 h-10 mx-auto stroke-1 text-slate-400" />
                     <p>录入企业情况，AI将匹配国家最新优惠政策并提供节税实施路径。</p>
                   </div>
                 )}

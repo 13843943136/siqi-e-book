@@ -16,9 +16,11 @@ import {
 import { useToast } from '../ui/Toast';
 import { VoiceInput } from '../ui/VoiceInput';
 import { FileUploadZone, UploadedFileItem } from '../ui/FileUploadZone';
+import { useTheme } from '../../context/ThemeContext';
 
 export const MarketingPRModule: React.FC = () => {
   const { showToast } = useToast();
+  const { isDark } = useTheme();
   const [activeTab, setActiveTab] = useState<'image' | 'video' | 'copy'>('image');
 
   // 1. Image state (图片制作)
@@ -174,25 +176,33 @@ ${sellingPoints}
   };
 
   return (
-    <div className="p-6 space-y-6 max-w-6xl mx-auto text-slate-200">
+    <div className={`p-6 space-y-6 max-w-6xl mx-auto transition-colors duration-200 ${
+      isDark ? 'text-slate-200' : 'text-slate-800'
+    }`}>
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+      <div className={`flex items-center justify-between border-b pb-4 ${
+        isDark ? 'border-slate-800' : 'border-slate-200'
+      }`}>
         <div>
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <Megaphone className="w-6 h-6 text-pink-400" />
+          <h2 className={`text-xl font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <Megaphone className="w-6 h-6 text-pink-500" />
             2. 企划中心
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             商业图片制作与海报美化 · 短视频脚本拆解与视频制作 · 多平台爆款文案制作
           </p>
         </div>
 
         {/* Sub Tabs: 图片制作 | 视频制作 | 文案制作 */}
-        <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <div className={`flex p-1 rounded-xl border ${
+          isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-100 border-slate-200'
+        }`}>
           <button
             onClick={() => setActiveTab('image')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'image' ? 'bg-pink-600 text-white shadow-md shadow-pink-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'image'
+                ? 'bg-pink-600 text-white shadow-md shadow-pink-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <ImageIcon className="w-3.5 h-3.5" />
@@ -201,7 +211,9 @@ ${sellingPoints}
           <button
             onClick={() => setActiveTab('video')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'video' ? 'bg-pink-600 text-white shadow-md shadow-pink-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'video'
+                ? 'bg-pink-600 text-white shadow-md shadow-pink-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <Video className="w-3.5 h-3.5" />
@@ -210,7 +222,9 @@ ${sellingPoints}
           <button
             onClick={() => setActiveTab('copy')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'copy' ? 'bg-pink-600 text-white shadow-md shadow-pink-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'copy'
+                ? 'bg-pink-600 text-white shadow-md shadow-pink-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <Megaphone className="w-3.5 h-3.5" />
@@ -222,16 +236,18 @@ ${sellingPoints}
       {/* 1. 图片制作 (Tab: 'image') */}
       {activeTab === 'image' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <ImageIcon className="w-4 h-4 text-pink-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <ImageIcon className="w-4 h-4 text-pink-500" />
               图片/海报主题与排版参数
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-slate-300 font-medium">图片/海报主标题</label>
+                  <label className={`font-medium ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>图片/海报主标题</label>
                   <VoiceInput
                     buttonOnly
                     size="sm"
@@ -243,7 +259,9 @@ ${sellingPoints}
                   type="text"
                   value={eventTitle}
                   onChange={(e) => setEventTitle(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -258,24 +276,28 @@ ${sellingPoints}
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">副标题 / 描述细节</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>副标题 / 描述细节</label>
                 <input
                   type="text"
                   value={subtitle}
                   onChange={(e) => setSubtitle(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1 flex items-center gap-1">
-                    <Palette className="w-3 h-3 text-pink-400" /> 视觉艺术风格
+                  <label className={`block font-medium mb-1 flex items-center gap-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                    <Palette className="w-3 h-3 text-pink-500" /> 视觉艺术风格
                   </label>
                   <select
                     value={posterStyle}
                     onChange={(e) => setPosterStyle(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none"
+                    className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none ${
+                      isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                    }`}
                   >
                     <option value="商业科技">商业科技 (高精几何光影)</option>
                     <option value="国潮大牌">国潮大牌 (红黑高对比)</option>
@@ -286,13 +308,15 @@ ${sellingPoints}
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1 flex items-center gap-1">
-                    <Ratio className="w-3 h-3 text-pink-400" /> 图像比例
+                  <label className={`block font-medium mb-1 flex items-center gap-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                    <Ratio className="w-3 h-3 text-pink-500" /> 图像比例
                   </label>
                   <select
                     value={aspectRatio}
                     onChange={(e: any) => setAspectRatio(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none"
+                    className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none ${
+                      isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                    }`}
                   >
                     <option value="3:4">3:4 (手机宣发/小红书)</option>
                     <option value="16:9">16:9 (电脑Banner/公众号头图)</option>
@@ -312,21 +336,27 @@ ${sellingPoints}
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" /> 商业高精图片渲染预览 ({aspectRatio})
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs space-y-4 ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <div className={`flex items-center justify-between border-b pb-3 ${
+              isDark ? 'border-slate-800' : 'border-slate-200'
+            }`}>
+              <span className={`text-xs font-bold flex items-center gap-1.5 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <CheckCircle2 className="w-4 h-4 text-emerald-500" /> 商业高精图片渲染预览 ({aspectRatio})
               </span>
               <button
                 onClick={() => showToast('高清商业图片已保存下载至本地！')}
-                className="px-3 py-1 bg-pink-500/10 border border-pink-500/20 text-pink-400 hover:bg-pink-500/20 rounded-lg text-xs font-medium flex items-center gap-1"
+                className="px-3 py-1 bg-pink-500/10 border border-pink-500/20 text-pink-600 hover:bg-pink-500/20 rounded-lg text-xs font-semibold flex items-center gap-1"
               >
                 <Download className="w-3.5 h-3.5" />
                 下载原图
               </button>
             </div>
 
-            <div className="flex justify-center bg-slate-950 p-6 rounded-2xl border border-slate-800 items-center min-h-[380px]">
+            <div className={`flex justify-center p-6 rounded-2xl border items-center min-h-[380px] ${
+              isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'
+            }`}>
               <div
                 className={`rounded-2xl overflow-hidden relative shadow-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-pink-950 p-6 flex flex-col justify-between text-white border border-slate-700 transition-all ${
                   aspectRatio === '3:4'
@@ -370,29 +400,35 @@ ${sellingPoints}
       {/* 2. 视频制作 (Tab: 'video') */}
       {activeTab === 'video' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Video className="w-4 h-4 text-pink-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <Video className="w-4 h-4 text-pink-500" />
               短视频主题与剪辑脚本设置
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-300 font-medium mb-1">短视频口播 / 脚本主题</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>短视频口播 / 脚本主题</label>
                 <input
                   type="text"
                   value={videoTopic}
                   onChange={(e) => setVideoTopic(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">视频时长与节奏</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>视频时长与节奏</label>
                 <select
                   value={videoDuration}
                   onChange={(e) => setVideoDuration(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                  }`}
                 >
                   <option value="30秒爆发型">30秒爆发型 (快节奏强痛点)</option>
                   <option value="60秒故事干货型">60秒故事干货型 (案例演示)</option>
@@ -402,11 +438,13 @@ ${sellingPoints}
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">配音风格与基调</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>配音风格与基调</label>
                 <select
                   value={videoTone}
                   onChange={(e) => setVideoTone(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                  }`}
                 >
                   <option value="快节奏强痛点">快节奏强痛点 (紧迫抓耳)</option>
                   <option value="干练商务">干练商务 (高端大气)</option>
@@ -426,12 +464,16 @@ ${sellingPoints}
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span className="text-xs font-bold text-white">分镜头脚本、口播配音与剪辑制作指南</span>
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs space-y-4 ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <div className={`flex items-center justify-between border-b pb-3 ${
+              isDark ? 'border-slate-800' : 'border-slate-200'
+            }`}>
+              <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>分镜头脚本、口播配音与剪辑制作指南</span>
               <button
                 onClick={() => showToast('全套分镜头脚本与口播配音文案已导出！')}
-                className="px-3 py-1 bg-pink-500/10 border border-pink-500/20 text-pink-400 hover:bg-pink-500/20 rounded-lg text-xs font-medium flex items-center gap-1"
+                className="px-3 py-1 bg-pink-500/10 border border-pink-500/20 text-pink-600 hover:bg-pink-500/20 rounded-lg text-xs font-semibold flex items-center gap-1"
               >
                 <Download className="w-3.5 h-3.5" />
                 导出视频脚本
@@ -440,17 +482,23 @@ ${sellingPoints}
 
             <div className="space-y-3 max-h-[400px] overflow-y-auto pr-1 custom-scrollbar">
               {videoScript.map((sc, i) => (
-                <div key={i} className="p-3.5 rounded-xl border border-slate-800 bg-slate-950 space-y-2 text-xs">
+                <div key={i} className={`p-3.5 rounded-xl border space-y-2 text-xs ${
+                  isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'
+                }`}>
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-pink-400 flex items-center gap-1">
+                    <span className="font-bold text-pink-600 flex items-center gap-1">
                       <Film className="w-3.5 h-3.5" /> {sc.scene}
                     </span>
-                    <span className="text-[10px] bg-slate-900 border border-slate-800 px-2 py-0.5 rounded text-slate-400 font-mono">
+                    <span className={`text-[10px] border px-2 py-0.5 rounded font-mono ${
+                      isDark ? 'bg-slate-900 border-slate-800 text-slate-400' : 'bg-white border-slate-200 text-slate-600'
+                    }`}>
                       BGM/音效: {sc.bgm}
                     </span>
                   </div>
-                  <div className="text-slate-200 font-medium">🎥 画面拍摄镜头：{sc.shot}</div>
-                  <div className="text-pink-300 bg-pink-500/10 border border-pink-500/20 p-2.5 rounded-lg font-serif">
+                  <div className={`font-medium ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>🎥 画面拍摄镜头：{sc.shot}</div>
+                  <div className={`p-2.5 rounded-lg font-serif border ${
+                    isDark ? 'text-pink-300 bg-pink-500/10 border-pink-500/20' : 'text-pink-700 bg-pink-50 border-pink-200'
+                  }`}>
                     🎙️ {sc.audio}
                   </div>
                 </div>
@@ -463,15 +511,17 @@ ${sellingPoints}
       {/* 3. 文案制作 (Tab: 'copy') */}
       {activeTab === 'copy' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-pink-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <Sparkles className="w-4 h-4 text-pink-500" />
               宣传文案卖点与发布平台
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-300 font-medium mb-1">目标发布平台</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>目标发布平台</label>
                 <div className="grid grid-cols-4 gap-2">
                   {(['朋友圈', '小红书', '抖音短视频', '公众号'] as const).map((p) => (
                     <button
@@ -479,8 +529,10 @@ ${sellingPoints}
                       onClick={() => setPlatform(p)}
                       className={`py-1.5 rounded-lg border text-center font-medium transition-all ${
                         platform === p
-                          ? 'bg-pink-500/20 border-pink-500 text-pink-400 font-bold'
-                          : 'bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-900'
+                          ? 'bg-pink-500/20 border-pink-500 text-pink-600 font-bold'
+                          : isDark
+                          ? 'bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-900'
+                          : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'
                       }`}
                     >
                       {p}
@@ -490,22 +542,26 @@ ${sellingPoints}
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">产品 / 服务名称</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>产品 / 服务名称</label>
                 <input
                   type="text"
                   value={prodName}
                   onChange={(e) => setProdName(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">产品核心卖点与优惠条件</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>产品核心卖点与优惠条件</label>
                 <textarea
                   rows={4}
                   value={sellingPoints}
                   onChange={(e) => setSellingPoints(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none resize-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500 focus:outline-none resize-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -520,26 +576,36 @@ ${sellingPoints}
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs flex flex-col justify-between ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
             <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-bold text-white">爆款宣传文案制作输出 ({platform})</span>
+              <div className={`flex items-center justify-between border-b pb-3 ${
+                isDark ? 'border-slate-800' : 'border-slate-200'
+              }`}>
+                <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>爆款宣传文案制作输出 ({platform})</span>
                 <button
                   onClick={() => {
                     navigator.clipboard.writeText(copyOutput || '文案样例');
                     showToast('宣传文案已复制！可直接发布');
                   }}
-                  className="p-1.5 text-slate-400 hover:text-pink-400 bg-slate-950 hover:bg-slate-900 border border-slate-800 rounded-lg text-xs flex items-center gap-1"
+                  className={`p-1.5 border rounded-lg text-xs flex items-center gap-1 transition-colors ${
+                    isDark
+                      ? 'text-slate-400 hover:text-pink-400 bg-slate-950 hover:bg-slate-900 border-slate-800'
+                      : 'text-slate-600 hover:text-pink-600 bg-slate-100 hover:bg-slate-200 border-slate-200'
+                  }`}
                 >
                   <Copy className="w-3.5 h-3.5" />
                   复制文案
                 </button>
               </div>
 
-              <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 text-slate-200 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap">
+              <div className={`border rounded-xl p-5 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap ${
+                isDark ? 'bg-slate-950/80 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-900'
+              }`}>
                 {copyOutput || (
-                  <div className="text-slate-500 text-center py-20 space-y-2">
-                    <Megaphone className="w-10 h-10 mx-auto stroke-1 text-slate-600" />
+                  <div className={`text-center py-20 space-y-2 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
+                    <Megaphone className={`w-10 h-10 mx-auto stroke-1 ${isDark ? 'text-slate-600' : 'text-slate-400'}`} />
                     <p>点击“制作爆款宣传文案”，AI将根据所选平台自动打造排版优美的营销文案。</p>
                   </div>
                 )}

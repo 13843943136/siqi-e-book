@@ -16,9 +16,11 @@ import { useToast } from '../ui/Toast';
 import { VoiceInput } from '../ui/VoiceInput';
 import { FileUploadZone, UploadedFileItem } from '../ui/FileUploadZone';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
+import { useTheme } from '../../context/ThemeContext';
 
 export const AdminModule: React.FC = () => {
   const { showToast } = useToast();
+  const { isDark } = useTheme();
   const [activeTab, setActiveTab] = useState<'doc' | 'excel' | 'ppt'>('doc');
 
   // Document state
@@ -166,25 +168,33 @@ body: 页面核心要点/排版建议
   };
 
   return (
-    <div className="p-6 space-y-6 max-w-6xl mx-auto text-slate-200">
+    <div className={`p-6 space-y-6 max-w-6xl mx-auto transition-colors duration-200 ${
+      isDark ? 'text-slate-200' : 'text-slate-800'
+    }`}>
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+      <div className={`flex items-center justify-between border-b pb-4 ${
+        isDark ? 'border-slate-800' : 'border-slate-200'
+      }`}>
         <div>
-          <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <FileText className="w-6 h-6 text-blue-400" />
+          <h2 className={`text-xl font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <FileText className="w-6 h-6 text-blue-500" />
             1. 行政办公中心
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
             各类文档写作 · Excel表格数据清洗/公式/图表 · PPT全套制作
           </p>
         </div>
 
         {/* Sub Tabs */}
-        <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <div className={`flex p-1 rounded-xl border ${
+          isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-100 border-slate-200'
+        }`}>
           <button
             onClick={() => setActiveTab('doc')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'doc' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'doc'
+                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
@@ -193,7 +203,9 @@ body: 页面核心要点/排版建议
           <button
             onClick={() => setActiveTab('excel')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'excel' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'excel'
+                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <FileSpreadsheet className="w-3.5 h-3.5" />
@@ -202,7 +214,9 @@ body: 页面核心要点/排版建议
           <button
             onClick={() => setActiveTab('ppt')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
-              activeTab === 'ppt' ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'ppt'
+                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+                : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <Presentation className="w-3.5 h-3.5" />
@@ -214,15 +228,17 @@ body: 页面核心要点/排版建议
       {/* TAB 1: 文档写作 */}
       {activeTab === 'doc' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-blue-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <Sparkles className="w-4 h-4 text-blue-500" />
               公文 / 通知 / 报告参数设置
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-300 font-medium mb-1">公文类型</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>公文类型</label>
                 <div className="grid grid-cols-4 gap-2">
                   {(['通知', '公文', '总结报告', '请示'] as const).map((t) => (
                     <button
@@ -230,8 +246,10 @@ body: 页面核心要点/排版建议
                       onClick={() => setDocType(t)}
                       className={`py-1.5 rounded-lg border text-center font-medium transition-all ${
                         docType === t
-                          ? 'bg-blue-500/20 border-blue-500 text-blue-400 font-bold'
-                          : 'bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-900'
+                          ? 'bg-blue-500/20 border-blue-500 text-blue-600 font-bold'
+                          : isDark
+                          ? 'bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-900'
+                          : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'
                       }`}
                     >
                       {t}
@@ -241,18 +259,20 @@ body: 页面核心要点/排版建议
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">发文部门 / 拟稿单位</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>发文部门 / 拟稿单位</label>
                 <input
                   type="text"
                   value={dept}
                   onChange={(e) => setDept(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-slate-300 font-medium">公文/报告主题</label>
+                  <label className={`font-medium ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>公文/报告主题</label>
                   <VoiceInput
                     buttonOnly
                     size="sm"
@@ -264,16 +284,20 @@ body: 页面核心要点/排版建议
                   type="text"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">写作基调</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>写作基调</label>
                 <select
                   value={tone}
                   onChange={(e: any) => setTone(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                  }`}
                 >
                   <option value="严谨规范">严谨规范 (机关与国有企业标准写法)</option>
                   <option value="通俗易懂">通俗易懂 (全员倡议与平铺直叙)</option>
@@ -283,7 +307,7 @@ body: 页面核心要点/排版建议
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-slate-300 font-medium">核心要点与指示要求</label>
+                  <label className={`font-medium ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>核心要点与指示要求</label>
                   <VoiceInput
                     buttonOnly
                     size="sm"
@@ -295,7 +319,9 @@ body: 页面核心要点/排版建议
                   rows={4}
                   value={keyPoints}
                   onChange={(e) => setKeyPoints(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none resize-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none resize-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -316,22 +342,30 @@ body: 页面核心要点/排版建议
                 className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-semibold shadow-md transition-all flex items-center justify-center gap-2"
               >
                 {loadingDoc ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}
-                <span>{loadingDoc ? 'AI正在思考生成中...' : '生成规范规范公文'}</span>
+                <span>{loadingDoc ? 'AI正在思考生成中...' : '生成规范公文'}</span>
               </button>
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs flex flex-col justify-between ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
             <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-bold text-white">公文预览窗口</span>
+              <div className={`flex items-center justify-between border-b pb-3 ${
+                isDark ? 'border-slate-800' : 'border-slate-200'
+              }`}>
+                <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>公文预览窗口</span>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => {
                       navigator.clipboard.writeText(docOutput || '公文样例');
                       showToast('已复制到剪贴板！');
                     }}
-                    className="p-1.5 text-slate-400 hover:text-blue-400 bg-slate-950 hover:bg-slate-900 border border-slate-800 rounded-lg text-xs flex items-center gap-1"
+                    className={`p-1.5 border rounded-lg text-xs flex items-center gap-1 transition-colors ${
+                      isDark
+                        ? 'text-slate-400 hover:text-blue-400 bg-slate-950 hover:bg-slate-900 border-slate-800'
+                        : 'text-slate-600 hover:text-blue-600 bg-slate-100 hover:bg-slate-200 border-slate-200'
+                    }`}
                   >
                     <Copy className="w-3.5 h-3.5" />
                     复制
@@ -339,10 +373,12 @@ body: 页面核心要点/排版建议
                 </div>
               </div>
 
-              <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 font-serif text-slate-200 leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap">
+              <div className={`border rounded-xl p-5 font-serif leading-relaxed min-h-[360px] text-xs whitespace-pre-wrap ${
+                isDark ? 'bg-slate-950/80 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-800'
+              }`}>
                 {docOutput || (
-                  <div className="text-slate-500 text-center py-20 font-sans space-y-2">
-                    <FileText className="w-10 h-10 mx-auto stroke-1 text-slate-600" />
+                  <div className={`text-center py-20 font-sans space-y-2 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
+                    <FileText className={`w-10 h-10 mx-auto stroke-1 ${isDark ? 'text-slate-600' : 'text-slate-400'}`} />
                     <p>点击左侧“生成规范公文”，AI将自动生成规范红头文件及完整报告。</p>
                   </div>
                 )}
@@ -355,20 +391,24 @@ body: 页面核心要点/排版建议
       {/* TAB 2: Excel表格制作 */}
       {activeTab === 'excel' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Table className="w-4 h-4 text-emerald-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <Table className="w-4 h-4 text-emerald-500" />
               原始数据与清洗要求
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-300 font-medium mb-1">原始文本/表格数据 (粘贴或CSV)</label>
+                <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>原始文本/表格数据 (粘贴或CSV)</label>
                 <textarea
                   rows={4}
                   value={excelRaw}
                   onChange={(e) => setExcelRaw(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:outline-none font-mono text-[11px]"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:outline-none font-mono text-[11px] ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -386,7 +426,7 @@ body: 页面核心要点/排版建议
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-slate-300 font-medium">清洗与图表分析指令</label>
+                  <label className={`font-medium ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>清洗与图表分析指令</label>
                   <VoiceInput
                     buttonOnly
                     size="sm"
@@ -398,7 +438,9 @@ body: 页面核心要点/排版建议
                   rows={2}
                   value={excelReq}
                   onChange={(e) => setExcelReq(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:outline-none resize-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:outline-none resize-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -413,34 +455,42 @@ body: 页面核心要点/排版建议
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs space-y-5">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span className="text-xs font-bold text-white">清洗后可视化数据表</span>
-              <span className="text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md font-mono">
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs space-y-5 ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <div className={`flex items-center justify-between border-b pb-3 ${
+              isDark ? 'border-slate-800' : 'border-slate-200'
+            }`}>
+              <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>清洗后可视化数据表</span>
+              <span className="text-[11px] text-emerald-600 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md font-mono font-semibold">
                 {excelFormula}
               </span>
             </div>
 
             {/* Table */}
-            <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950">
-              <table className="w-full text-left text-xs text-slate-300">
-                <thead className="bg-slate-900 text-white font-bold border-b border-slate-800">
+            <div className={`overflow-x-auto rounded-xl border ${
+              isDark ? 'border-slate-800 bg-slate-950' : 'border-slate-200 bg-white'
+            }`}>
+              <table className={`w-full text-left text-xs ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                <thead className={`font-bold border-b ${
+                  isDark ? 'bg-slate-900 text-white border-slate-800' : 'bg-slate-100 text-slate-900 border-slate-200'
+                }`}>
                   <tr>
                     <th className="p-2.5">部门</th>
                     <th className="p-2.5">1月采购 (元)</th>
                     <th className="p-2.5">2月采购 (元)</th>
                     <th className="p-2.5">3月采购 (元)</th>
-                    <th className="p-2.5 bg-blue-500/20 text-blue-300">季度总支出 (元)</th>
+                    <th className="p-2.5 bg-blue-500/20 text-blue-600">季度总支出 (元)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60">
+                <tbody className={`divide-y ${isDark ? 'divide-slate-800/60' : 'divide-slate-200'}`}>
                   {excelData.map((row, i) => (
-                    <tr key={i} className="hover:bg-slate-900/60">
-                      <td className="p-2.5 font-medium text-white">{row.部门}</td>
+                    <tr key={i} className={isDark ? 'hover:bg-slate-900/60' : 'hover:bg-slate-50'}>
+                      <td className={`p-2.5 font-medium ${isDark ? 'text-white' : 'text-slate-900'}`}>{row.部门}</td>
                       <td className="p-2.5 font-mono">￥{row['1月']?.toLocaleString()}</td>
                       <td className="p-2.5 font-mono">￥{row['2月']?.toLocaleString()}</td>
                       <td className="p-2.5 font-mono">￥{row['3月']?.toLocaleString()}</td>
-                      <td className="p-2.5 font-mono font-bold text-blue-400 bg-blue-500/10">
+                      <td className="p-2.5 font-mono font-bold text-blue-600 bg-blue-500/10">
                         ￥{row.季度总额?.toLocaleString()}
                       </td>
                     </tr>
@@ -453,11 +503,17 @@ body: 页面核心要点/排版建议
             <div className="h-44 w-full pt-2">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={excelData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                  <XAxis dataKey="部门" stroke="#64748b" fontSize={11} />
-                  <YAxis stroke="#64748b" fontSize={11} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={isDark ? '#1e293b' : '#e2e8f0'} />
+                  <XAxis dataKey="部门" stroke={isDark ? '#64748b' : '#64748b'} fontSize={11} />
+                  <YAxis stroke={isDark ? '#64748b' : '#64748b'} fontSize={11} />
                   <Tooltip
-                    contentStyle={{ backgroundColor: '#090d16', borderRadius: '12px', border: '1px solid #1e293b', color: '#fff', fontSize: '12px' }}
+                    contentStyle={{
+                      backgroundColor: isDark ? '#090d16' : '#ffffff',
+                      borderRadius: '12px',
+                      border: isDark ? '1px solid #1e293b' : '1px solid #cbd5e1',
+                      color: isDark ? '#fff' : '#0f172a',
+                      fontSize: '12px',
+                    }}
                     formatter={(val: any) => [`￥${val.toLocaleString()}`, '季度总额']}
                   />
                   <Bar dataKey="季度总额" fill="#10b981" radius={[6, 6, 0, 0]} />
@@ -471,16 +527,18 @@ body: 页面核心要点/排版建议
       {/* TAB 3: PPT制作 */}
       {activeTab === 'ppt' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Presentation className="w-4 h-4 text-blue-400" />
+          <div className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 shadow-xs ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <h3 className={`text-sm font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+              <Presentation className="w-4 h-4 text-blue-500" />
               演讲/会议主题与PPT参数
             </h3>
 
             <div className="space-y-3 text-xs">
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-slate-300 font-medium">会议/演讲主题</label>
+                  <label className={`font-medium ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>会议/演讲主题</label>
                   <VoiceInput
                     buttonOnly
                     size="sm"
@@ -492,7 +550,9 @@ body: 页面核心要点/排版建议
                   type="text"
                   value={pptTopic}
                   onChange={(e) => setPptTopic(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none"
+                  className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                  }`}
                 />
               </div>
 
@@ -508,20 +568,24 @@ body: 页面核心要点/排版建议
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">幻灯片页数</label>
+                  <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>幻灯片页数</label>
                   <input
                     type="number"
                     value={pptCount}
                     onChange={(e) => setPptCount(Number(e.target.value))}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none font-mono"
+                    className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none font-mono ${
+                      isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                    }`}
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">视觉风格</label>
+                  <label className={`block font-medium mb-1 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>视觉风格</label>
                   <select
                     value={pptStyle}
                     onChange={(e) => setPptStyle(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none"
+                    className={`w-full px-3 py-2 border rounded-xl focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:outline-none ${
+                      isDark ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
+                    }`}
                   >
                     <option value="商务科技">商务科技 (蓝紫深色高精)</option>
                     <option value="简约大气">简约大气 (白灰极简)</option>
@@ -541,12 +605,16 @@ body: 页面核心要点/排版建议
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/50 p-5 rounded-2xl border border-slate-800 shadow-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span className="text-xs font-bold text-white">全套幻灯片结构图与文案</span>
+          <div className={`lg:col-span-7 p-5 rounded-2xl border shadow-xs space-y-4 ${
+            isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <div className={`flex items-center justify-between border-b pb-3 ${
+              isDark ? 'border-slate-800' : 'border-slate-200'
+            }`}>
+              <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>全套幻灯片结构图与文案</span>
               <button
                 onClick={() => showToast('全套PPT文本已导出为.PPTX排版文件！')}
-                className="px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-400 hover:bg-blue-500/20 rounded-lg text-xs font-medium flex items-center gap-1"
+                className="px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-600 hover:bg-blue-500/20 rounded-lg text-xs font-semibold flex items-center gap-1"
               >
                 <Download className="w-3.5 h-3.5" />
                 导出演示文稿
@@ -557,16 +625,22 @@ body: 页面核心要点/排版建议
               {pptSlides.map((slide, index) => (
                 <div
                   key={index}
-                  className="p-4 rounded-xl border border-slate-800 bg-slate-950 space-y-2 hover:border-blue-500/40 transition-all"
+                  className={`p-4 rounded-xl border space-y-2 hover:border-blue-500 transition-all ${
+                    isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'
+                  }`}
                 >
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono text-blue-400 font-bold">SLIDE 0{index + 1}</span>
-                    <span className="text-[10px] bg-slate-900 border border-slate-800 px-2 py-0.5 rounded text-slate-400">
+                    <span className="font-mono text-blue-600 font-bold">SLIDE 0{index + 1}</span>
+                    <span className={`text-[10px] border px-2 py-0.5 rounded ${
+                      isDark ? 'bg-slate-900 border-slate-800 text-slate-400' : 'bg-white border-slate-200 text-slate-600'
+                    }`}>
                       {pptStyle}
                     </span>
                   </div>
-                  <h4 className="text-xs font-bold text-white">{slide.title}</h4>
-                  <p className="text-[11px] text-slate-400 leading-relaxed whitespace-pre-wrap">
+                  <h4 className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{slide.title}</h4>
+                  <p className={`text-[11px] leading-relaxed whitespace-pre-wrap ${
+                    isDark ? 'text-slate-400' : 'text-slate-600'
+                  }`}>
                     {slide.body}
                   </p>
                 </div>
