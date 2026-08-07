@@ -30,7 +30,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div>
           <div className="flex items-center gap-2">
             <h1 className={`text-lg font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-              AI企业管理<span className="text-blue-600 font-normal">E本通</span>
+              Agent <span className="text-blue-600 font-semibold">智企中枢</span>
             </h1>
             <span className="px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase bg-blue-500/10 text-blue-600 border border-blue-500/20 rounded-full">
               Enterprise OS v4.0

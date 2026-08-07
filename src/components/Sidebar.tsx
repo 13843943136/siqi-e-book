@@ -68,7 +68,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentModule, onSelectModule 
         <div className={`px-3 pb-2 text-[10px] font-bold uppercase tracking-widest ${
           isDark ? 'text-slate-500' : 'text-slate-400'
         }`}>
-          核心管理引擎 (E本通)
+          Multi-Agent 智能中枢 (OS)
         </div>
 
         {MODULES.map((mod, idx) => {

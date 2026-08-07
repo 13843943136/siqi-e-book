@@ -76,7 +76,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onSelectModule, searchQuer
             <span>ENTERPRISE AI-CORE EFFICIENCY OS v4.0</span>
           </div>
           <h1 className={`text-3xl font-black tracking-tight flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
-            AI企业管理<span className="text-blue-600 font-normal">E本通</span> 总控台
+            Agent <span className="text-blue-600 font-semibold">智企中枢</span> 总控台
           </h1>
           <p className={`text-xs mt-1 max-w-xl ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
             全场景企业智能决策与自动化平台，融合大模型智能全链条赋能行政、企划、营销、财税、HR、法务、风控与战略。
@@ -190,7 +190,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onSelectModule, searchQuer
               企业运营效率提质与风控指数曲线
             </h3>
             <p className={`text-xs mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-              AI企业管理E本通全流程接入后人效提升与合规风控降噪趋势
+              Agent 智企中枢 多智能体系统全流程接入后人效提升与合规风控降噪趋势
             </p>
           </div>
           <span className="px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-600 text-xs font-semibold rounded-lg font-mono">
